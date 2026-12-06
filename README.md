@@ -5,6 +5,9 @@
 ![Banner](https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE/blob/main/splash.png?raw=true)
 #### A Rom Tool Written in Python
 ##### The Best Free And Open Source Rom Tool For You
+
+> **Fork V5.1.0 (SaneHyuke):** Material 3 Expressive UI refresh + MKFS_EROFS (valid `mkfs.erofs` command builder) + EROFS UUID option.  
+> Edited and improved by **Sane Hyuke (SANE MUSICS / XhakaTK)**.
 <a href='https://ko-fi.com/W5K7279O7M' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
 > [!CAUTION]
 > Unauthorized commercial use prohibited

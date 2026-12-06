@@ -5,3 +5,11 @@ junto com o executável tool; elas contêm bibliotecas e recursos necessários.
 
 Este pacote foi compilado para Linux x86-64. O código-fonte e avisos de
 licença estão disponíveis no repositório MIO-KITCHEN-SOURCE.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MIO-KITCHEN V5.1.0 (fork SaneHyuke)
+Interface Material 3 e melhorias implementadas por:
+Sane Hyuke — SANE MUSICS / XhakaTK
+GitHub: https://github.com/SaneHyuke/MIO-KITCHEN-SOURCE
+Base original: ColdWindScholar / MIO-KITCHEN-TEAM (AGPL-3.0)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
