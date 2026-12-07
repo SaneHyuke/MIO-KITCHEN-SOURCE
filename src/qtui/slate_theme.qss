@@ -1,0 +1,184 @@
+/* MIO-KITCHEN Slate Dark workspace theme */
+* {
+    font-family: "Inter", "Segoe UI", "Noto Sans", sans-serif;
+    font-size: 13px;
+    color: #D7DEE7;
+}
+
+QMainWindow, QWidget#HomePage, QWidget#ProjectsPage, QWidget#PluginPage, QWidget#ConnectPage,
+QWidget#ApkManagerPage, QFrame#AboutPage, QScrollArea#SettingsPage {
+    background-color: #121417;
+}
+
+QWidget {
+    background-color: transparent;
+    selection-background-color: #38BDF8;
+    selection-color: #0B1117;
+}
+
+QFrame#WorkspacePanel, QFrame#WorkspaceCard, CardWidget {
+    background-color: #1B1F24;
+    border: 1px solid #2E343D;
+    border-radius: 8px;
+}
+
+QFrame#WorkspacePanelTitle {
+    background-color: #181C21;
+    border-bottom: 1px solid #2E343D;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+QLabel#PanelTitle {
+    color: #E6EDF5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QLabel#MutedLabel {
+    color: #8A939E;
+}
+
+QLabel#AccentLabel {
+    color: #38BDF8;
+    font-weight: 600;
+}
+
+QLineEdit, QPlainTextEdit, QTextEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: #12171D;
+    border: 1px solid #2E343D;
+    border-radius: 6px;
+    padding: 7px 10px;
+    color: #D7DEE7;
+}
+
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QComboBox:focus,
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid #38BDF8;
+    background-color: #141A21;
+}
+
+QLineEdit[readOnly="true"] {
+    color: #9AA5B1;
+    background-color: #161A1F;
+}
+
+QPushButton {
+    background-color: #252A32;
+    border: 1px solid #343B45;
+    border-radius: 6px;
+    padding: 7px 14px;
+    color: #DCE4EE;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #2C333D;
+    border-color: #46505D;
+}
+
+QPushButton:pressed {
+    background-color: #1E242C;
+}
+
+QPushButton#PrimaryAction {
+    background-color: #1D6F93;
+    border: 1px solid #38BDF8;
+    color: #F4FAFF;
+}
+
+QPushButton#PrimaryAction:hover {
+    background-color: #2383AE;
+}
+
+QTreeWidget, QTableWidget, QListWidget {
+    background-color: #15191E;
+    border: 1px solid #2E343D;
+    border-radius: 6px;
+    outline: none;
+    gridline-color: #2A3038;
+}
+
+QTreeWidget::item, QListWidget::item {
+    padding: 6px;
+    border-radius: 4px;
+}
+
+QTreeWidget::item:selected, QListWidget::item:selected, QTableWidget::item:selected {
+    background-color: #21384A;
+    color: #EAF6FF;
+}
+
+QTreeWidget::item:hover, QListWidget::item:hover {
+    background-color: #20262E;
+}
+
+QHeaderView::section {
+    background-color: #1A1F26;
+    color: #9AA6B3;
+    border: none;
+    border-right: 1px solid #2A3038;
+    border-bottom: 1px solid #2A3038;
+    padding: 6px 8px;
+    font-weight: 600;
+}
+
+QTableWidget {
+    alternate-background-color: #181D23;
+}
+
+QProgressBar {
+    background-color: #12171D;
+    border: 1px solid #2E343D;
+    border-radius: 6px;
+    text-align: center;
+    color: #C9D5E1;
+    min-height: 18px;
+}
+
+QProgressBar::chunk {
+    background-color: #38BDF8;
+    border-radius: 5px;
+}
+
+QScrollBar:vertical {
+    background: #121417;
+    width: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: #3A424D;
+    min-height: 30px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover { background: #4A5562; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }
+QScrollBar:horizontal { background: #121417; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background: #3A424D; min-width: 30px; border-radius: 4px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
+
+QSplitter::handle {
+    background-color: #2A3038;
+}
+QSplitter::handle:horizontal { width: 2px; }
+QSplitter::handle:vertical { height: 2px; }
+
+QPlainTextEdit#LogConsole {
+    background-color: #0D1116;
+    border: 1px solid #2E343D;
+    border-radius: 6px;
+    color: #C9D6E2;
+    font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+    font-size: 12px;
+}
+
+QLabel#MonoValue, QLineEdit#MonoField {
+    font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+}
+
+QToolTip {
+    background-color: #1B1F24;
+    color: #E6EDF5;
+    border: 1px solid #3A424D;
+    padding: 4px 6px;
+}

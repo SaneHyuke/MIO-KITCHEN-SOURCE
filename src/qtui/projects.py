@@ -44,8 +44,9 @@ from src.core.cpio import extract as cpio_extract
 from src.core.rsceutil import unpack as rsceutil_unpack
 
 from PySide6.QtCore import Qt, Signal, QObject, QPoint, QThread, QEvent
+from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout, QWidget, QTableWidgetItem, QLabel, \
-    QHeaderView, QFrame, QAbstractItemView
+    QHeaderView, QFrame, QAbstractItemView, QSplitter, QTreeWidget, QTreeWidgetItem, QPlainTextEdit, QProgressBar, QSizePolicy
 from qfluentwidgets import CheckBox, ComboBox, RadioButton, PushButton, ScrollArea, \
     SearchLineEdit, FluentIcon as FIF, PrimaryPushButton, TableWidget, MessageBox, IndeterminateProgressRing, InfoBar, \
     TransparentDropDownToolButton, FluentIcon, RoundMenu, Action, SegmentedWidget, InfoBarPosition, InfoBarIcon, \
@@ -598,25 +599,107 @@ class ProjectsPage(QFrame):
     def initUI(self):
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
+
+        self.workspace_splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self.workspace_splitter.setChildrenCollapsible(False)
+
+        # Left panel: Project / Partition Explorer
+        self.explorer_panel = QFrame(self)
+        self.explorer_panel.setObjectName("WorkspacePanel")
+        self.explorer_panel.setMinimumWidth(260)
+        explorer_layout = QVBoxLayout(self.explorer_panel)
+        explorer_layout.setContentsMargins(10, 10, 10, 10)
+        explorer_layout.setSpacing(8)
+
+        explorer_title = QLabel(self.tr("PROJECT EXPLORER"))
+        explorer_title.setObjectName("PanelTitle")
+        explorer_layout.addWidget(explorer_title)
+
+        self.project_info_label = QLabel(self.tr("No project selected"))
+        self.project_info_label.setObjectName("AccentLabel")
+        self.project_info_label.setWordWrap(True)
+        explorer_layout.addWidget(self.project_info_label)
+
+        self.device_info_label = QLabel(self.tr("Device: unknown"))
+        self.device_info_label.setObjectName("MutedLabel")
+        self.device_info_label.setWordWrap(True)
+        explorer_layout.addWidget(self.device_info_label)
+
+        self.partition_tree = QTreeWidget(self.explorer_panel)
+        self.partition_tree.setHeaderLabels([self.tr("Partition"), self.tr("Info")])
+        self.partition_tree.setColumnWidth(0, 140)
+        self.partition_tree.setRootIsDecorated(False)
+        self.partition_tree.setAlternatingRowColors(True)
+        explorer_layout.addWidget(self.partition_tree, 1)
+
+        self.partition_usage_label = QLabel(self.tr("Partition size: -"))
+        self.partition_usage_label.setObjectName("MonoValue")
+        self.partition_usage_label.setWordWrap(True)
+        explorer_layout.addWidget(self.partition_usage_label)
+        self.partition_usage_bar = QProgressBar(self.explorer_panel)
+        self.partition_usage_bar.setRange(0, 100)
+        self.partition_usage_bar.setValue(0)
+        self.partition_usage_bar.setFormat(self.tr("Usage %p%"))
+        explorer_layout.addWidget(self.partition_usage_bar)
+
+        # Center: existing workflow content
+        center_panel = QFrame(self)
+        center_panel.setObjectName("WorkspacePanel")
+        center_layout = QVBoxLayout(center_panel)
+        center_layout.setContentsMargins(0, 0, 0, 0)
+        center_layout.setSpacing(0)
+
+        self.center_splitter = QSplitter(Qt.Orientation.Vertical, center_panel)
+        self.center_splitter.setChildrenCollapsible(False)
 
         scroll_area = ScrollArea(self)
         scroll_area.setWidgetResizable(True)
-        scroll_log_area = ScrollArea(self)
-        scroll_log_area.setWidgetResizable(True)
-        scroll_log_area.setFixedWidth(250)
-
-        main_layout.addWidget(scroll_log_area)
-        main_layout.addWidget(scroll_area)
-
         scroll_content = QWidget()
-        self.scroll_log_content = LogMessageBoxBase(self)
         self.scroll_layout = QVBoxLayout(scroll_content)
-        events.append_log.connect(self.scroll_log_content.append_log)
-
-        self.scroll_layout.setContentsMargins(32, 40, 32, 32)
+        self.scroll_layout.setContentsMargins(24, 24, 24, 24)
         self.scroll_layout.setSpacing(10)
         scroll_area.setWidget(scroll_content)
-        scroll_log_area.setWidget(self.scroll_log_content)
+
+        # Bottom: integrated log console
+        log_panel = QFrame(self)
+        log_panel.setObjectName("WorkspacePanel")
+        log_layout = QVBoxLayout(log_panel)
+        log_layout.setContentsMargins(10, 8, 10, 10)
+        log_layout.setSpacing(6)
+        log_header = QHBoxLayout()
+        log_title = QLabel(self.tr("CONSOLE / LOG"))
+        log_title.setObjectName("PanelTitle")
+        log_header.addWidget(log_title)
+        log_header.addStretch(1)
+        self.log_progress = QProgressBar(log_panel)
+        self.log_progress.setFixedWidth(180)
+        self.log_progress.setRange(0, 100)
+        self.log_progress.setValue(0)
+        self.log_progress.setFormat(self.tr("Ready"))
+        log_header.addWidget(self.log_progress)
+        log_layout.addLayout(log_header)
+
+        self.scroll_log_content = LogMessageBoxBase(self)
+        self.scroll_log_content.setMinimumHeight(140)
+        log_layout.addWidget(self.scroll_log_content, 1)
+
+        self.center_splitter.addWidget(scroll_area)
+        self.center_splitter.addWidget(log_panel)
+        self.center_splitter.setStretchFactor(0, 4)
+        self.center_splitter.setStretchFactor(1, 1)
+        center_layout.addWidget(self.center_splitter)
+
+        self.workspace_splitter.addWidget(self.explorer_panel)
+        self.workspace_splitter.addWidget(center_panel)
+        self.workspace_splitter.setStretchFactor(0, 0)
+        self.workspace_splitter.setStretchFactor(1, 1)
+        self.workspace_splitter.setSizes([300, 900])
+
+        main_layout.addWidget(self.workspace_splitter)
+
+        events.append_log.connect(self.scroll_log_content.append_log)
+        events.append_log.connect(self._append_console_line)
 
         self._build_partition_section(scroll_content)
         self._build_tools_section(scroll_content)
@@ -625,11 +708,144 @@ class ProjectsPage(QFrame):
         self.setAcceptDrops(True)
         self.initDropOverlay()
         self._installDropTargets(self)
-        self.setStyleSheet("background: transparent")
         # set events
         events.refresh_projects.connect(self.refresh_projects)
         events.refresh_list.connect(self.refresh_list)
+        events.refresh_list.connect(self._refresh_project_explorer)
         events.show_info_bar.connect(self.show_info_bar)
+        cfg.currentProjectName.valueChanged.connect(self._refresh_project_explorer)
+        self._refresh_project_explorer()
+
+    def _append_console_line(self, level: str, message: str):
+        # Mirror important messages into the progress label; LogMessageBoxBase already
+        # renders the full console. This keeps the bottom bar informative.
+        level = (level or "INFO").upper()
+        text = (message or "").strip()
+        if not text:
+            return
+        if hasattr(self, "log_progress"):
+            short = (level + ": " + text)[:80]
+            self.log_progress.setFormat(short)
+            if level in ("ERROR", "ERR"):
+                self.log_progress.setStyleSheet("QProgressBar::chunk { background-color: #F87171; }")
+            elif level in ("WARN", "WARNING"):
+                self.log_progress.setStyleSheet("QProgressBar::chunk { background-color: #FBBF24; }")
+            elif level in ("SUCCESS", "OK"):
+                self.log_progress.setStyleSheet("QProgressBar::chunk { background-color: #34D399; }")
+                self.log_progress.setValue(100)
+            else:
+                self.log_progress.setStyleSheet("")
+
+    def _refresh_project_explorer(self, *_):
+        project = cfg.currentProjectName.value
+        if hasattr(self, "project_info_label"):
+            self.project_info_label.setText(project or self.tr("No project selected"))
+        if hasattr(self, "device_info_label"):
+            self.device_info_label.setText(self._read_device_info(project))
+        if hasattr(self, "partition_tree"):
+            self._populate_partition_tree(project)
+        self._update_partition_usage()
+
+    def _read_device_info(self, project: str) -> str:
+        if not project_manger.exist(project):
+            return self.tr("Device: no active project")
+        work = project_manger.current_work_path()
+        props = {}
+        for name in ("build.prop", "system/build.prop", "vendor/build.prop", "product/build.prop"):
+            path = os.path.join(work, name)
+            if not os.path.isfile(path):
+                continue
+            try:
+                with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith("#") or "=" not in line:
+                            continue
+                        k, v = line.split("=", 1)
+                        props.setdefault(k.strip(), v.strip())
+            except OSError:
+                continue
+        model = props.get("ro.product.model") or props.get("ro.product.system.model") or "unknown"
+        brand = props.get("ro.product.brand") or props.get("ro.product.system.brand") or ""
+        android = props.get("ro.build.version.release") or props.get("ro.system.build.version.release") or "?"
+        sdk = props.get("ro.build.version.sdk") or "?"
+        soc = props.get("ro.board.platform") or props.get("ro.hardware") or "unknown"
+        title = f"{brand} {model}".strip()
+        return self.tr("Device: {title} | Android {android} (SDK {sdk}) | SoC {soc}").format(
+            title=title or "unknown", android=android, sdk=sdk, soc=soc)
+
+    def _populate_partition_tree(self, project: str):
+        self.partition_tree.clear()
+        if not project_manger.exist(project):
+            root = QTreeWidgetItem([self.tr("No project"), ""])
+            self.partition_tree.addTopLevelItem(root)
+            return
+        work = project_manger.current_work_path()
+        parts = {}
+        cfg_path = os.path.join(work, "config", "parts_info")
+        if os.path.exists(cfg_path):
+            try:
+                parts = utils.JsonEdit(cfg_path).read() or {}
+            except Exception:
+                parts = {}
+        names = []
+        if os.path.isdir(work):
+            for entry in sorted(os.listdir(work)):
+                full = os.path.join(work, entry)
+                if os.path.isdir(full) and entry not in ("config", "TI_out"):
+                    names.append(entry)
+                elif os.path.isfile(full) and entry.endswith('.img'):
+                    names.append(entry[:-4])
+        for name in parts.keys():
+            if name not in names:
+                names.append(name)
+        for name in sorted(dict.fromkeys(names)):
+            ptype = parts.get(name, "")
+            if not ptype:
+                img = os.path.join(work, f"{name}.img")
+                ptype = gettype(img) if os.path.isfile(img) else "dir"
+            badge = str(ptype).upper()
+            item = QTreeWidgetItem([name, badge])
+            item.setFont(0, QFont("JetBrains Mono", 9))
+            item.setFont(1, QFont("JetBrains Mono", 9))
+            color = "#38BDF8" if badge == "EROFS" else "#34D399" if badge in ("EXT", "EXT4") else "#FBBF24" if badge in ("F2FS",) else "#A7B4C2"
+            item.setForeground(1, QColor(color))
+            self.partition_tree.addTopLevelItem(item)
+        if self.partition_tree.topLevelItemCount() == 0:
+            self.partition_tree.addTopLevelItem(QTreeWidgetItem([self.tr("No partitions detected"), ""]))
+
+    def _update_partition_usage(self):
+        if not hasattr(self, "partition_usage_bar"):
+            return
+        project = cfg.currentProjectName.value
+        if not project_manger.exist(project):
+            self.partition_usage_bar.setValue(0)
+            self.partition_usage_label.setText(self.tr("Partition size: -"))
+            return
+        work = project_manger.current_work_path()
+        total = 0
+        limit = 0
+        if os.path.isdir(work):
+            for entry in os.listdir(work):
+                full = os.path.join(work, entry)
+                if os.path.isdir(full) and entry not in ("config", "TI_out"):
+                    for root, _, files in os.walk(full):
+                        for fn in files:
+                            try:
+                                total += os.path.getsize(os.path.join(root, fn))
+                            except OSError:
+                                pass
+                elif os.path.isfile(full) and entry.endswith('.img'):
+                    try:
+                        limit += os.path.getsize(full)
+                    except OSError:
+                        pass
+        percent = min(100, int((total / limit) * 100)) if limit > 0 else 0
+        self.partition_usage_bar.setValue(percent)
+        self.partition_usage_label.setText(
+            self.tr("Extracted: {used} / Original images: {limit} ({percent}%)").format(
+                used=utils.hum_convert(total), limit=utils.hum_convert(limit) if limit else "-", percent=percent))
+
 
     def _apply_material_style(self, *_args):
         current = material_palette()

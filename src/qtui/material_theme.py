@@ -720,12 +720,19 @@ def install_material_theme() -> None:
     _install_widget_paint_bridge()
 
 
-def apply_material_theme(theme: Theme | None = None) -> MaterialPalette:
-    """Apply the Material 3 Expressive theme to the whole application."""
-    install_material_theme()
 
-    # Keep qfluentwidgets' own font substitution in sync with the M3 type
-    # stack *before* style sheets are rebuilt.
+def _load_slate_qss() -> str:
+    from pathlib import Path
+    qss_path = Path(__file__).with_name("slate_theme.qss")
+    try:
+        return qss_path.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+
+def apply_slate_theme(theme: Theme | None = None) -> MaterialPalette:
+    """Apply the Slate Dark workspace theme (CRB-inspired) on top of QtWidgets."""
+    install_material_theme()
     try:
         if qconfig.fontFamilies.value != MATERIAL_FONT_FAMILIES:
             qconfig.set(qconfig.fontFamilies, MATERIAL_FONT_FAMILIES, save=False)
@@ -734,19 +741,36 @@ def apply_material_theme(theme: Theme | None = None) -> MaterialPalette:
 
     if theme is None:
         theme = qconfig.get(qconfig.themeMode)
+    if theme == Theme.LIGHT:
+        setTheme(Theme.LIGHT, save=False)
+        palette = material_palette(Theme.LIGHT)
+    else:
+        setTheme(Theme.DARK, save=False)
+        palette = MaterialPalette(
+            primary="#38BDF8", on_primary="#06131A", primary_container="#15384A", on_primary_container="#D8F3FF",
+            secondary="#8EA0B2", on_secondary="#111820", secondary_container="#26313D", on_secondary_container="#D8E4F0",
+            tertiary="#52DFB0", on_tertiary="#082018", tertiary_container="#163B30", on_tertiary_container="#CFF8E9",
+            error="#F87171", on_error="#2A0A0A", error_container="#4A1D1D", on_error_container="#FFDADA",
+            background="#121417", on_background="#D7DEE7", surface="#121417", on_surface="#D7DEE7",
+            surface_variant="#1B1F24", on_surface_variant="#9AA5B1", surface_container_lowest="#0D1014",
+            surface_container_low="#161A1F", surface_container="#1B1F24", surface_container_high="#20252B",
+            surface_container_highest="#252A32", outline="#5B6572", outline_variant="#2E343D",
+            inverse_surface="#D7DEE7", inverse_on_surface="#121417", inverse_primary="#1D6F93", scrim="#000000",
+        )
 
-    # setTheme() updates every registered qfluentwidgets style sheet.
-    setTheme(theme, save=False)
-    palette = material_palette()
     setThemeColor(palette.primary, save=False)
-
     app = QApplication.instance()
     if app is not None:
         font = QFont()
-        font.setFamilies(MATERIAL_FONT_FAMILIES)
+        font.setFamilies(["Inter", "Segoe UI", "Noto Sans", "DejaVu Sans"])
         font.setPointSize(10)
         app.setFont(font)
         _apply_qt_palette(app, palette)
-        app.setStyleSheet(_app_stylesheet(palette))
-
+        slate = _load_slate_qss()
+        app.setStyleSheet(slate or _app_stylesheet(palette))
     return palette
+
+
+def apply_material_theme(theme: Theme | None = None) -> MaterialPalette:
+    """Compatibility wrapper: use the Slate workspace theme by default."""
+    return apply_slate_theme(theme)
