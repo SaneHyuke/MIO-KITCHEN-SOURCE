@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="MIO-KITCHEN icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1512"/>
+      <stop offset="100%" stop-color="#1C3028"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52DFB0"/>
+      <stop offset="55%" stop-color="#86CFFA"/>
+      <stop offset="100%" stop-color="#B1CCBF"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 256)">
+    <polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75" fill="none" stroke="url(#neon)" stroke-width="10" filter="url(#glow)"/>
+    <polygon points="0,-96 83,-48 83,48 0,96 -83,48 -83,-48" fill="#10211A" stroke="#52DFB0" stroke-opacity=".35" stroke-width="4"/>
+    <path d="M-56 56 L-56 -26 L0 24 L56 -26 L56 56" fill="none" stroke="url(#neon)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-58" r="9" fill="#86CFFA"/>
+  </g>
+</svg>

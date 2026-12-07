@@ -28,6 +28,10 @@ from qfluentwidgets import (
     TitleLabel, BodyLabel, CaptionLabel, HyperlinkLabel,
     CardWidget, MessageBox, MessageBoxBase, ProgressBar, PushButton, TextBrowser,
 )
+try:
+    from PySide6.QtSvgWidgets import QSvgWidget
+except Exception:
+    QSvgWidget = None
 
 from src.core.utils import JsonEdit, prog_path
 from src.qtui.settings_cfg import cfg
@@ -467,6 +471,12 @@ class AboutPage(QFrame):
         header_layout = QVBoxLayout()
         header_layout.setSpacing(8)
         header_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        logo_path = os.path.join(prog_path, "bin", "logo-mio-icon.svg")
+        if QSvgWidget is not None and os.path.exists(logo_path):
+            self.logo_widget = QSvgWidget(logo_path)
+            self.logo_widget.setFixedSize(96, 96)
+            header_layout.addWidget(self.logo_widget, alignment=Qt.AlignmentFlag.AlignCenter)
 
         self.title = ClickableTitleLabel("MIO-KITCHEN")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)

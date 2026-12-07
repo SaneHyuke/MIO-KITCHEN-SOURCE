@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="320" viewBox="0 0 1024 320" role="img" aria-label="MIO-KITCHEN logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1512"/>
+      <stop offset="100%" stop-color="#1B2A24"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#52DFB0"/>
+      <stop offset="55%" stop-color="#86CFFA"/>
+      <stop offset="100%" stop-color="#B1CCBF"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="320" rx="36" fill="url(#bg)"/>
+  <g transform="translate(70 70)">
+    <path d="M90 0 L180 52 L180 128 L90 180 L0 128 L0 52 Z" fill="none" stroke="url(#neon)" stroke-width="5" filter="url(#glow)"/>
+    <path d="M90 28 L152 64 L152 116 L90 152 L28 116 L28 64 Z" fill="#10201A" stroke="#52DFB0" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M50 120 L50 70 L90 98 L130 70 L130 120" fill="none" stroke="url(#neon)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="90" cy="52" r="5" fill="#86CFFA"/>
+  </g>
+  <g font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif">
+    <text x="300" y="145" fill="url(#neon)" font-size="72" font-weight="800" letter-spacing="2">MIO-KITCHEN</text>
+    <text x="304" y="194" fill="#DCEFE7" font-size="28" font-weight="600" letter-spacing="6">MATERIAL UI</text>
+    <text x="304" y="232" fill="#9AB7AC" font-size="18" letter-spacing="2">Android ROM kitchen • modern Material 3 interface</text>
+  </g>
+</svg>
