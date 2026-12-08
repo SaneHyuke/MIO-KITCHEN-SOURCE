@@ -587,14 +587,6 @@ class AboutPage(QFrame):
         credit_lbl = BodyLabel(self.tr("Chinese-Simplified By ColdWindScholar"))
         credit_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        fork_credit_lbl = BodyLabel(
-            self.tr("Modern UI and enhancements by Sane Hyuke (SANE MUSICS / XhakaTK)"))
-        fork_credit_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._set_widget_style(
-            fork_credit_lbl,
-            "color: #52DFB0; font-weight: 600; font-size: 12px;"
-        )
-
         slogan_lbl = BodyLabel(self.tr("Open Source / Free / faster"))
         slogan_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._set_widget_style(slogan_lbl, "color: #38B6FF; font-weight: 700; font-size: 13px;")
@@ -610,11 +602,10 @@ class AboutPage(QFrame):
         self.check_update_btn = PushButton(self.tr("Check for updates"))
         self.check_update_btn.clicked.connect(self._check_for_updates)
 
-        copyright_lbl = CaptionLabel(self.tr("© 2026 ColdWindScholar. Fork enhancements by Sane Hyuke."))
+        copyright_lbl = CaptionLabel(self.tr("© 2026 ColdWindScholar · MIO-KITCHEN-SOURCE · AGPL-3.0"))
         copyright_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         footer_layout.addWidget(credit_lbl)
-        footer_layout.addWidget(fork_credit_lbl)
         footer_layout.addWidget(slogan_lbl)
         footer_layout.addWidget(github_lbl)
         footer_layout.addWidget(fork_github_lbl)

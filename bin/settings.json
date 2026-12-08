@@ -1,26 +1,31 @@
 {
     "Tool": {
-        "Version": "V6.0.0",
+        "Version": "V6.1.0",
         "activeCode": "",
         "AiEngine": false,
         "autoUnpack": false,
         "checkUpdate": false,
         "CpioImpl": "Python",
-        "currentProjectName": "LK去警告-v1.0.4",
+        "currentProjectName": "__pycache__",
         "Language": "app_zh_CN.qm",
         "pluginRepo": "https://raw.githubusercontent.com/ColdWindScholar/MPK_Plugins/main/",
         "ProjectStructure": "Single",
         "selinuxPatch": false,
         "updateURL": "https://api.github.com/repos/ColdWindScholar/MIO-KITCHEN-SOURCE/releases/latest",
-        "WorkingFolder": "/home/xzz/PycharmProjects/MIO-KITCHEN-SOURCE"
+        "WorkingFolder": "/home/sanehyuke/MIO-KITCHEN"
     },
     "QFluentWidgets": {
         "FontFamilies": [
+            "Google Sans Flex",
+            "Google Sans",
+            "Roboto",
+            "Noto Sans",
             "Segoe UI",
             "Microsoft YaHei",
-            "PingFang SC"
+            "PingFang SC",
+            "DejaVu Sans"
         ],
-        "ThemeColor": "#ff00b894",
+        "ThemeColor": "#ff38bdf8",
         "ThemeMode": "Dark"
     }
 }
