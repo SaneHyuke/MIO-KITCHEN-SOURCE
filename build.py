@@ -295,6 +295,14 @@ class Builder:
                 'splash_loongarch.png' if platform.machine() == 'loongarch64' else 'splash.png'
             ])
         elif os.name == 'nt':
+            # qframelesswindow (used by qfluentwidgets) imports win32api,
+            # win32con, win32gui and win32print on Windows. PyInstaller does not
+            # always pick those up, which made the frozen build crash on start
+            # with "ModuleNotFoundError: No module named 'win32api'".
+            pywin32_hidden_imports = []
+            for module in ('win32api', 'win32con', 'win32gui', 'win32print',
+                           'win32timezone', 'pywintypes'):
+                pywin32_hidden_imports += ['--hidden-import', module]
             PyInstaller.__main__.run([
                 'tool.py',
                 '-Dw',
@@ -304,6 +312,7 @@ class Builder:
                 'icon.ico',
                 '--collect-data',
                 'androguard',
+                *pywin32_hidden_imports,
                 '--splash',
                 'splash.png'
             ])
