@@ -121,8 +121,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-latest
-            artifact: MIO-KITCHEN-macos
           - runner: macos-26-intel
             artifact: MIO-KITCHEN-macos-intel
     runs-on: ${{ matrix.runner }}
