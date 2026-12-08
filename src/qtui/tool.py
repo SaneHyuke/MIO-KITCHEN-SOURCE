@@ -19,6 +19,29 @@ import subprocess
 import sys
 import threading
 
+if sys.platform == "win32":
+    try:
+        import win32api  # noqa: F401
+    except ImportError:
+        # qfluentwidgets pulls in qframelesswindow, which imports pywin32
+        # modules at import time on Windows. If a frozen build is missing
+        # pywin32, register placeholders instead of crashing at startup.
+        import types
+
+        class _Win32StubValue(int):
+            """Behaves both like a constant (0) and a callable (returns 0)."""
+
+            def __call__(self, *args, **kwargs):
+                return 0
+
+        for _win32_name in ("win32api", "win32con", "win32gui", "win32print"):
+            if _win32_name in sys.modules:
+                continue
+            _win32_module = types.ModuleType(_win32_name)
+            _win32_module.__getattr__ = lambda attribute: _Win32StubValue(0)
+            sys.modules[_win32_name] = _win32_module
+        print("Warning: pywin32 is not available, using limited Windows integration.")
+
 from PySide6.QtCore import QEvent, Qt, QSize, QTranslator, QObject
 from PySide6.QtGui import QIcon, QGuiApplication
 from PySide6.QtWidgets import QApplication, QWidget
