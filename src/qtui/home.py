@@ -19,21 +19,21 @@ import random
 import shutil
 
 from PySide6.QtCore import QThread, Qt, Signal
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
-    QFileDialog,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
-    QProgressBar,
-    QPushButton,
-    QScrollArea,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
-from qfluentwidgets import Theme, isDarkTheme
+from qfluentwidgets import FluentIcon, IconWidget, Theme, isDarkTheme
+from shiboken6 import isValid
 
 from src.core import utils
-from src.core.utils import prog_path, tool_bin
+from src.core.utils import prog_path
 from src.qtui.material_theme import material_palette
 from src.qtui.settings_cfg import cfg
 from src.qtui.widgets import ClickableLabel
@@ -178,19 +178,11 @@ class _SummaryWorker(QThread):
 
 
 class HomePage(QWidget):
-    """ROM workspace dashboard (tech edition layout)."""
-
-    openTool = Signal(str)
-    romDropped = Signal(list)
-
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("HomePage")
-        self.setAcceptDrops(True)
         self._summary_threads = set()
         self._theme_styled_widgets = []
-        self._telemetry_bars = {}
-        self._drop_zone_active = False
         self._init_ui()
         cfg.themeChanged.connect(self._apply_theme)
         self._apply_theme()
@@ -198,305 +190,160 @@ class HomePage(QWidget):
         cfg.workingFolder.valueChanged.connect(self._on_project_changed)
         self._on_project_changed()
 
-    # ------------------------------------------------------------------ UI
     def _init_ui(self):
         light = material_palette(Theme.LIGHT)
         dark = material_palette(Theme.DARK)
+        main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(22, 16, 22, 16)
+        main_layout.setSpacing(10)
 
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(0, 0, 0, 0)
-        outer.setSpacing(0)
-        scroll = QScrollArea(self)
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-        container = QWidget()
-        root = QVBoxLayout(container)
-        root.setContentsMargins(24, 18, 24, 14)
-        root.setSpacing(14)
-        scroll.setWidget(container)
-        outer.addWidget(scroll)
-
-        # Header -------------------------------------------------------
         header = QHBoxLayout()
-        header.setSpacing(16)
-        title_box = QVBoxLayout()
-        title_box.setSpacing(2)
-        title = QLabel(self.tr("ROM WORKSPACE"))
+        header.setSpacing(8)
+        folder_icon = IconWidget(FluentIcon.FOLDER, self)
+        folder_icon.setFixedSize(20, 20)
+        title = QLabel(self.tr("Workspace"))
         self._set_theme_style(
             title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 28px; font-weight: 800; letter-spacing: 1px;")
-        subtitle = QLabel(self.tr("Build, inspect and patch your Android images."))
+            "font-size: 22px; font-weight: 700;")
+        subtitle = QLabel(self.tr("summary"))
         self._set_theme_style(
-            subtitle, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 14px;")
-        title_box.addWidget(title)
-        title_box.addWidget(subtitle)
-        header.addLayout(title_box)
-        header.addStretch(1)
+            subtitle, f"color: {dark.on_surface_variant};", f"color: {light.on_surface_variant};",
+            "font-size: 15px;")
+        header.addWidget(folder_icon)
+        header.addWidget(title)
+        header.addWidget(subtitle)
+        header.addStretch()
+        main_layout.addLayout(header)
 
-        self.device_chip = QFrame()
-        self.device_chip.setObjectName("DeviceChip")
-        chip_layout = QVBoxLayout(self.device_chip)
-        chip_layout.setContentsMargins(14, 7, 16, 7)
-        chip_layout.setSpacing(1)
-        chip_caption = QLabel(self.tr("DEVICE PROFILE"))
-        self._set_theme_style(
-            chip_caption, f"color: {dark.primary};", f"color: {light.primary};",
-            "font-size: 10px; font-weight: 700; letter-spacing: 2px;")
-        self.device_chip_value = QLabel(self.tr("No device • Android ?"))
-        self._set_theme_style(
-            self.device_chip_value, f"color: {dark.on_surface};",
-            f"color: {light.on_surface};", "font-size: 13px; font-weight: 600;")
-        chip_layout.addWidget(chip_caption)
-        chip_layout.addWidget(self.device_chip_value)
-        header.addWidget(self.device_chip)
-        root.addLayout(header)
-
-        # Hero ---------------------------------------------------------
-        hero = QFrame()
-        hero.setObjectName("HeroCard")
-        hero_layout = QHBoxLayout(hero)
-        hero_layout.setContentsMargins(22, 20, 22, 20)
-        hero_layout.setSpacing(26)
-
-        self.drop_zone = QFrame(hero)
-        self.drop_zone.setObjectName("DropZone")
-        self.drop_zone.setMinimumWidth(340)
-        drop_layout = QVBoxLayout(self.drop_zone)
-        drop_layout.setContentsMargins(20, 18, 20, 18)
-        drop_layout.setSpacing(8)
-        drop_title = QLabel(self.tr("DROP A ROM IMAGE"))
-        self._set_theme_style(
-            drop_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 18px; font-weight: 800; letter-spacing: 1px;")
-        drop_desc = QLabel(
-            self.tr("Drag boot.img, super.img or payload.bin here to begin."))
-        drop_desc.setWordWrap(True)
-        self._set_theme_style(
-            drop_desc, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 13px;")
-        choose_btn = QPushButton(self.tr("CHOOSE FILE"), self.drop_zone)
-        choose_btn.setObjectName("PrimaryAction")
-        choose_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        choose_btn.clicked.connect(self.choose_file)
-        drop_layout.addWidget(drop_title)
-        drop_layout.addWidget(drop_desc)
-        drop_layout.addStretch(1)
-        drop_layout.addWidget(choose_btn, 0, Qt.AlignmentFlag.AlignLeft)
-        hero_layout.addWidget(self.drop_zone, 4)
-
-        pipeline = QVBoxLayout()
-        pipeline.setSpacing(5)
-        pipeline_caption = QLabel(self.tr("ACTIVE PIPELINE"))
-        self._set_theme_style(
-            pipeline_caption, f"color: {dark.primary};", f"color: {light.primary};",
-            "font-size: 10px; font-weight: 700; letter-spacing: 2px;")
-        pipeline_title = QLabel(self.tr("Ready for your next build"))
-        self._set_theme_style(
-            pipeline_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 17px; font-weight: 700;")
-        pipeline_desc = QLabel(self.tr("Automatic context + fs_config patching enabled"))
-        self._set_theme_style(
-            pipeline_desc, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 12px;")
-        pipeline.addWidget(pipeline_caption)
-        pipeline.addWidget(pipeline_title)
-        pipeline.addWidget(pipeline_desc)
-        pipeline.addSpacing(8)
-
-        steps = QHBoxLayout()
-        steps.setSpacing(22)
-        for number, name, desc in (
-            (1, self.tr("IMPORT"), self.tr("select image")),
-            (2, self.tr("INSPECT"), self.tr("analyze partitions")),
-            (3, self.tr("EXPORT"), self.tr("build output")),
-        ):
-            step = QHBoxLayout()
-            step.setSpacing(8)
-            badge = QLabel(str(number))
-            badge.setFixedSize(24, 24)
-            badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            self._set_theme_style(
-                badge, f"color: {dark.on_primary}; background-color: {dark.primary};",
-                f"color: {light.on_primary}; background-color: {light.primary};",
-                "border-radius: 12px; font-size: 11px; font-weight: 700;")
-            texts = QVBoxLayout()
-            texts.setSpacing(0)
-            name_label = QLabel(name)
-            self._set_theme_style(
-                name_label, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-                "font-size: 12px; font-weight: 700;")
-            desc_label = QLabel(desc)
-            self._set_theme_style(
-                desc_label, f"color: {dark.on_surface_variant};",
-                f"color: {light.on_surface_variant};", "font-size: 11px;")
-            texts.addWidget(name_label)
-            texts.addWidget(desc_label)
-            step.addWidget(badge)
-            step.addLayout(texts)
-            steps.addLayout(step)
-        steps.addStretch(1)
-        pipeline.addLayout(steps)
-        pipeline.addStretch(1)
-        hero_layout.addLayout(pipeline, 6)
-        root.addWidget(hero)
-
-        # Quick actions ------------------------------------------------
-        section = QLabel(self.tr("QUICK ACTIONS"))
-        self._set_theme_style(
-            section, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 15px; font-weight: 800; letter-spacing: 1px;")
-        root.addWidget(section)
-
-        actions = QHBoxLayout()
-        actions.setSpacing(14)
-        for key, name, desc, glyph, accent in (
-            ("unpack", self.tr("UNPACK"), self.tr("Extract Android images"), "⤓", dark.secondary),
-            ("repack", self.tr("REPACK"), self.tr("Create production image"), "⤒", dark.primary),
-            ("patch", self.tr("PATCH"), self.tr("Apply safe modifications"), "✦", dark.tertiary),
-        ):
-            actions.addWidget(self._action_card(key, name, desc, glyph, accent), 1)
-        root.addLayout(actions)
-
-        # Bottom: recent workspaces + telemetry -------------------------
-        bottom = QHBoxLayout()
-        bottom.setSpacing(14)
-
-        recent_card = QFrame()
-        recent_card.setObjectName("RecentCard")
-        recent_layout = QVBoxLayout(recent_card)
-        recent_layout.setContentsMargins(18, 16, 18, 14)
-        recent_layout.setSpacing(8)
-        recent_header = QHBoxLayout()
-        recent_title = QLabel(self.tr("RECENT WORKSPACES"))
-        self._set_theme_style(
-            recent_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 15px; font-weight: 800; letter-spacing: 1px;")
-        recent_header.addWidget(recent_title)
-        recent_header.addStretch(1)
-        disk_caption = QLabel(self.tr("Free disk:"))
-        self._set_theme_style(
-            disk_caption, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 11px;")
-        recent_header.addWidget(disk_caption)
-        self.summary_values = {}
-        self.summary_values["free_space"] = QLabel("—")
-        self.summary_values["project_count"] = QLabel("0")
-        self.summary_values["project_size"] = QLabel("—")
-        self._set_theme_style(
-            self.summary_values["free_space"], f"color: {dark.secondary};",
-            f"color: {light.secondary};",
-            "font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;"
-            " font-size: 12px; font-weight: 600;")
-        recent_header.addWidget(self.summary_values["free_space"])
-        recent_layout.addLayout(recent_header)
-
-        self.recent_layout = QVBoxLayout()
-        self.recent_layout.setSpacing(0)
-        recent_layout.addLayout(self.recent_layout)
-        recent_layout.addStretch(1)
-        bottom.addWidget(recent_card, 3)
-
-        telemetry_card = QFrame()
-        telemetry_card.setObjectName("TelemetryCard")
-        telemetry_layout = QVBoxLayout(telemetry_card)
-        telemetry_layout.setContentsMargins(18, 16, 18, 14)
-        telemetry_layout.setSpacing(10)
-        telemetry_title = QLabel(self.tr("SYSTEM TELEMETRY"))
-        self._set_theme_style(
-            telemetry_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 15px; font-weight: 800; letter-spacing: 1px;")
-        telemetry_layout.addWidget(telemetry_title)
-
-        self.cpu_value = self._telemetry_row(telemetry_layout, self.tr("CPU"))
-        self.mem_value = self._telemetry_row(telemetry_layout, self.tr("MEMORY"))
-        self.tools_value = self._telemetry_row(telemetry_layout, self.tr("TOOLS"))
-        telemetry_layout.addStretch(1)
-
+        content = QHBoxLayout()
+        content.setSpacing(16)
+        companion_widget = QWidget()
+        companion_widget.setObjectName("CompanionPanel")
+        companion_widget.setMinimumWidth(320)
+        companion_widget.setSizePolicy(
+            QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding
+        )
+        companion = QVBoxLayout(companion_widget)
+        companion.setSpacing(14)
+        companion.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        companion.setContentsMargins(12, 20, 12, 20)
+        companion.addStretch()
         self.lbl_msg = QLabel(self.tr("Hi! What can I do for you? ✨"))
+        self.lbl_msg.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.lbl_msg.setWordWrap(True)
         self.lbl_msg.setObjectName("CompanionMessage")
         self._set_theme_style(
-            self.lbl_msg, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 11px;")
-        telemetry_layout.addWidget(self.lbl_msg)
-        bottom.addWidget(telemetry_card, 2)
-        root.addLayout(bottom, 1)
+            self.lbl_msg,
+            f"color: {dark.on_primary_container}; background-color: {dark.primary_container}; "
+            f"border: 1px solid {dark.outline_variant};",
+            f"color: {light.on_primary_container}; background-color: {light.primary_container}; "
+            f"border: 1px solid {light.outline_variant};",
+            "border-radius: 22px; padding: 14px 16px; font-size: 13px;",
+        )
+        companion.addWidget(self.lbl_msg)
+        avatar = ClickableLabel()
+        avatar.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        avatar_pixmap = QPixmap(os.path.join(prog_path, "bin", "kemiaojiang.png"))
+        if not avatar_pixmap.isNull():
+            avatar.setPixmap(avatar_pixmap.scaled(
+                280, 500, Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            ))
+        avatar.setFixedSize(280, 500)
+        avatar.setToolTip(self.tr("Click KeMiaoJiang to chat"))
+        avatar.clicked.connect(self.react)
+        companion.addWidget(avatar, 0, Qt.AlignmentFlag.AlignHCenter)
+        companion_name = QLabel("KeMiaoJiang")
+        companion_name.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._set_theme_style(
+            companion_name, f"color: {dark.primary};", f"color: {light.primary};",
+            "font-size: 18px; font-weight: 700;",
+        )
+        companion.addWidget(companion_name)
+        companion.addStretch()
+        content.addWidget(companion_widget, 0)
 
-        footer = QLabel(self.tr("IKARIO KITCHEN  •  ANDROID ROM ENGINEERING SUITE"))
-        footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._set_theme_style(
-            footer, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};",
-            "font-size: 10px; letter-spacing: 3px;")
-        root.addWidget(footer)
+        dashboard = QVBoxLayout()
+        dashboard.setSpacing(10)
+        content.addLayout(dashboard, 1)
+        main_layout.addLayout(content, 1)
 
-    def _action_card(self, key, title, desc, glyph, accent):
-        light = material_palette(Theme.LIGHT)
-        dark = material_palette(Theme.DARK)
-        card = QFrame()
-        card.setObjectName("ActionCard")
-        layout = QVBoxLayout(card)
-        layout.setContentsMargins(18, 16, 18, 14)
-        layout.setSpacing(8)
-        badge = QLabel(glyph)
-        badge.setFixedSize(38, 38)
-        badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._set_theme_style(
-            badge, f"color: #0B0716; background-color: {accent};",
-            f"color: #FFFFFF; background-color: {accent};",
-            "border-radius: 19px; font-size: 20px; font-weight: 700;")
-        title_label = QLabel(title)
-        self._set_theme_style(
-            title_label, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 16px; font-weight: 800; letter-spacing: 1px;")
-        desc_label = QLabel(desc)
-        self._set_theme_style(
-            desc_label, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 12px;")
-        open_label = ClickableLabel(self.tr("OPEN TOOL  →"))
-        self._set_theme_style(
-            open_label, f"color: {accent};", f"color: {accent};",
-            "font-size: 12px; font-weight: 700;")
-        open_label.clicked.connect(lambda k=key: self.openTool.emit(k))
-        layout.addWidget(badge)
-        layout.addWidget(title_label)
-        layout.addWidget(desc_label)
-        layout.addStretch(1)
-        layout.addWidget(open_label)
-        return card
+        summary_controls = QHBoxLayout()
 
-    def _telemetry_row(self, layout, name):
-        light = material_palette(Theme.LIGHT)
-        dark = material_palette(Theme.DARK)
-        row = QVBoxLayout()
-        row.setSpacing(4)
-        head = QHBoxLayout()
-        label = QLabel(name)
-        self._set_theme_style(
-            label, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};",
-            "font-size: 11px; font-weight: 600; letter-spacing: 1px;")
-        value = QLabel("0%")
-        self._set_theme_style(
-            value, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;"
-            " font-size: 13px; font-weight: 600;")
-        head.addWidget(label)
-        head.addStretch(1)
-        head.addWidget(value)
-        bar = QProgressBar()
-        bar.setRange(0, 100)
-        bar.setValue(0)
-        bar.setTextVisible(False)
-        bar.setFixedHeight(8)
-        self._telemetry_bars[name] = bar
-        row.addLayout(head)
-        row.addWidget(bar)
-        layout.addLayout(row)
-        return value
 
-    # --------------------------------------------------------------- theme
+        dashboard.addLayout(summary_controls)
+
+        stats = QGridLayout()
+        stats.setHorizontalSpacing(12)
+        self.summary_values = {}
+        for index, (key, label, icon, dark_accent, light_accent) in enumerate((
+            ("project_count", self.tr("Projects"), FluentIcon.FOLDER, dark.primary, light.primary),
+            ("project_size", self.tr("Project size"), FluentIcon.DOCUMENT, dark.on_surface, light.on_surface),
+            ("free_space", self.tr("Disk space left"), FluentIcon.SAVE, dark.tertiary, light.tertiary),
+        )):
+            card = QFrame()
+            card.setObjectName("Card")
+            card_layout = QVBoxLayout(card)
+            card_layout.setContentsMargins(18, 14, 18, 14)
+            card_layout.setSpacing(8)
+            label_row = QHBoxLayout()
+            label_row.setSpacing(9)
+            icon_widget = IconWidget(icon, card)
+            icon_widget.setFixedSize(18, 18)
+            label_widget = QLabel(label)
+            self._set_theme_style(
+                label_widget, f"color: {dark.on_surface_variant};",
+                f"color: {light.on_surface_variant};", "font-size: 14px;")
+            label_row.addWidget(icon_widget)
+            label_row.addWidget(label_widget)
+            label_row.addStretch()
+            value_widget = QLabel("—")
+            self._set_theme_style(
+                value_widget, f"color: {dark_accent};", f"color: {light_accent};",
+                "font-size: 22px; font-weight: 700;")
+            value_widget.setWordWrap(True)
+            card_layout.addLayout(label_row)
+            card_layout.addWidget(value_widget)
+            stats.addWidget(card, 0, index)
+            self.summary_values[key] = value_widget
+        for column in range(3):
+            stats.setColumnStretch(column, 1)
+        dashboard.addLayout(stats)
+
+        self.details_card = self._create_info_card(self.tr("Project"), FluentIcon.FOLDER)
+        self.details_grid = QGridLayout()
+        self.details_grid.setHorizontalSpacing(22)
+        self.details_grid.setVerticalSpacing(10)
+        self.details_grid.setColumnStretch(1, 1)
+        self.details_grid.setColumnStretch(3, 1)
+        self.details_card.layout().addLayout(self.details_grid)
+        dashboard.addWidget(self.details_card)
+
+        self.partitions_card = self._create_info_card(self.tr("Partitions"), FluentIcon.TILES)
+        self.partition_count_label = QLabel("—")
+        self._set_theme_style(
+            self.partition_count_label, f"color: {dark.on_surface};",
+            f"color: {light.on_surface};", "font-size: 18px; font-weight: 700;")
+        self.partitions_card.layout().addWidget(self.partition_count_label)
+        self.partition_names_label = QLabel("—")
+        self.partition_names_label.setWordWrap(True)
+        self._set_theme_style(
+            self.partition_names_label, f"color: {dark.on_surface_variant};",
+            f"color: {light.on_surface_variant};", "font-size: 13px;")
+        self.partitions_card.layout().addWidget(self.partition_names_label)
+        dashboard.addWidget(self.partitions_card)
+
+        self.device_card = self._create_info_card(self.tr("Android device"), FluentIcon.PHONE)
+        self.device_grid = QGridLayout()
+        self.device_grid.setHorizontalSpacing(22)
+        self.device_grid.setVerticalSpacing(10)
+        self.device_grid.setColumnStretch(1, 1)
+        self.device_grid.setColumnStretch(3, 1)
+        self.device_card.layout().addLayout(self.device_grid)
+        dashboard.addWidget(self.device_card)
+
+
+
     def _set_theme_style(self, widget, dark_colors, light_colors, common=""):
         self._theme_styled_widgets.append((widget, dark_colors, light_colors, common))
         widget.setStyleSheet(f"{dark_colors} {common}")
@@ -508,31 +355,25 @@ class HomePage(QWidget):
             #HomePage {{
                 background-color: {palette.surface};
                 color: {palette.on_surface};
-                font-family: 'Inter', 'Google Sans', 'Roboto', 'Noto Sans', 'Segoe UI', sans-serif;
+                font-family: 'Google Sans', 'Roboto', 'Noto Sans', 'Segoe UI', sans-serif;
+            }}
+            #HomePage QFrame#Card {{
+                background-color: {palette.surface_container_low};
+                border: 1px solid {palette.outline_variant};
+                border-radius: 24px;
             }}
             #HomePage QLabel {{
                 border: none;
                 background: transparent;
             }}
-            #HomePage QFrame#HeroCard, #HomePage QFrame#RecentCard,
-            #HomePage QFrame#TelemetryCard, #HomePage QFrame#ActionCard,
-            #HomePage QFrame#DeviceChip {{
+            #HomePage #CompanionPanel {{
                 background-color: {palette.surface_container_low};
                 border: 1px solid {palette.outline_variant};
-                border-radius: 16px;
-            }}
-            #HomePage QFrame#ActionCard:hover {{
-                background-color: {palette.surface_container_high};
-            }}
-            #HomePage QFrame#DropZone {{
-                background-color: {palette.surface_container};
-                border: 1px dashed {palette.outline};
-                border-radius: 14px;
+                border-radius: 30px;
             }}
         """)
         valid_styles = []
         for widget, dark_colors, light_colors, common in self._theme_styled_widgets:
-            from shiboken6 import isValid
             if not isValid(widget):
                 continue
             colors = dark_colors if dark_mode else light_colors
@@ -540,54 +381,29 @@ class HomePage(QWidget):
             valid_styles.append((widget, dark_colors, light_colors, common))
         self._theme_styled_widgets = valid_styles
 
-        if self._drop_zone_active:
-            self.drop_zone.setStyleSheet(
-                f"QFrame#DropZone {{ border: 2px solid {palette.primary};"
-                f" background-color: {palette.primary_container}; border-radius: 14px; }}")
-
-    # ---------------------------------------------------------- interactions
-    def choose_file(self):
-        paths, _ = QFileDialog.getOpenFileNames(
-            self,
-            self.tr("Select Android images"),
-            cfg.workingFolder.value,
-            self.tr("Android images (*.img *.bin *.zip *.tar.md5 *.kdz *.dz *.ofp *.pac *.ops *.ozip);;All files (*)"),
+    def _create_info_card(self, title, icon):
+        light = material_palette(Theme.LIGHT)
+        dark = material_palette(Theme.DARK)
+        card = QFrame()
+        card.setObjectName("Card")
+        card_layout = QVBoxLayout(card)
+        card_layout.setContentsMargins(18, 14, 18, 16)
+        card_layout.setSpacing(10)
+        header = QHBoxLayout()
+        icon_widget = IconWidget(icon, card)
+        icon_widget.setFixedSize(16, 16)
+        heading = QLabel(title)
+        self._set_theme_style(
+            heading, f"color: {dark.on_surface_variant};",
+            f"color: {light.on_surface_variant};",
+            "font-size: 14px; font-weight: 600;",
         )
-        if paths:
-            self.romDropped.emit(paths)
+        header.addWidget(icon_widget)
+        header.addWidget(heading)
+        header.addStretch()
+        card_layout.addLayout(header)
+        return card
 
-    def dragEnterEvent(self, event):
-        if event.mimeData().hasUrls():
-            event.acceptProposedAction()
-            self._set_drop_active(True)
-        else:
-            event.ignore()
-
-    def dragMoveEvent(self, event):
-        if event.mimeData().hasUrls():
-            event.acceptProposedAction()
-        else:
-            event.ignore()
-
-    def dragLeaveEvent(self, event):
-        self._set_drop_active(False)
-        event.accept()
-
-    def dropEvent(self, event):
-        self._set_drop_active(False)
-        if event.mimeData().hasUrls():
-            event.acceptProposedAction()
-            paths = [url.toLocalFile() for url in event.mimeData().urls() if url.toLocalFile()]
-            if paths:
-                self.romDropped.emit(paths)
-
-    def _set_drop_active(self, active):
-        if self._drop_zone_active == active:
-            return
-        self._drop_zone_active = active
-        self._apply_theme()
-
-    # --------------------------------------------------------------- data
     def _on_project_changed(self, *_args):
         for thread in tuple(self._summary_threads):
             if thread.isRunning():
@@ -599,10 +415,18 @@ class HomePage(QWidget):
         working_folder = cfg.workingFolder.value
         project_path = os.path.join(working_folder, project_name) if project_name else ""
 
-        self.summary_values["project_size"].setText(self.tr("Loading..."))
-        self.summary_values["free_space"].setText(self.tr("Loading..."))
-        self.summary_values["project_count"].setText("…")
-        self.device_chip_value.setText(self.tr("Scanning..."))
+        for key in ("project_size", "free_space", "project_count"):
+            self.summary_values[key].setText(self.tr("Loading..."))
+        self._set_detail_rows([
+            (self.tr("Name"), project_name or self.tr("No project selected")),
+            (self.tr("Created time"), self.tr("Loading...")),
+            (self.tr("Files"), self.tr("Scanning...") if include_heavy else self.tr("Not scanned")),
+            (self.tr("Path"), project_path or "—"),
+        ])
+        self.partition_count_label.setText(self.tr("Loading..."))
+        self.partition_names_label.setText(self.tr("Loading..."))
+        if include_heavy:
+            self._set_device_rows(None)
 
         for thread in tuple(self._summary_threads):
             if thread.isRunning():
@@ -632,150 +456,107 @@ class HomePage(QWidget):
             else self.tr("Not scanned") if not result["details_scanned"]
             else self.tr("No project")
         )
-        self.summary_values["free_space"].setText(
-            utils.hum_convert(result["free_space"]) if result["free_space"] is not None
-            else self.tr("Unavailable")
+        created_time = (
+            datetime.datetime.fromtimestamp(result["created_time"]).strftime("%Y-%m-%d %H:%M")
+            if result["created_time"] is not None else "—"
         )
-
-        info = result["android_info"] or {}
-        model = info.get("model") or ""
-        manufacturer = info.get("manufacturer") or ""
-        android = info.get("android") or "?"
-        if model and model != "—":
-            device = f"{manufacturer} {model}".strip()
+        self.summary_values["free_space"].setText(
+            utils.hum_convert(result["free_space"]) if result["free_space"] is not None else self.tr("Unavailable")
+        )
+        self._set_detail_rows([
+            (self.tr("Name"), result["project_name"] or self.tr("No project selected")),
+            (self.tr("Created time"), created_time),
+            (self.tr("Files"), str(result["item_count"]) if result["details_scanned"]
+             and result["project_size"] is not None else self.tr("Not scanned")
+             if not result["details_scanned"] else "—"),
+            (self.tr("Path"), os.path.join(result["working_folder"], result["project_name"])
+             if result["project_name"] else "—"),
+        ])
+        if result["partition_names"]:
+            self.partition_count_label.setText(str(result["partition_count"]))
+            self.partition_names_label.setText("  ·  ".join(result["partition_names"]))
         else:
-            device = self.tr("No device")
-        self.device_chip_value.setText(f"{device} • Android {android}")
+            self.partition_count_label.setText("0")
+            self.partition_names_label.setText(self.tr("No partition metadata available"))
+        if result["details_scanned"]:
+            self._set_device_rows(result["android_info"])
+        else:
+            self._set_grid_rows(
+                self.device_grid,
+                [(self.tr("Android device"), self.tr("Scan detailed info to find build.prop"))],
+            )
 
-        self._refresh_recent_workspaces(result)
-        self._refresh_telemetry()
-
-    def _refresh_recent_workspaces(self, result=None):
+    def _set_detail_rows(self, rows):
         light = material_palette(Theme.LIGHT)
         dark = material_palette(Theme.DARK)
-        while self.recent_layout.count():
-            item = self.recent_layout.takeAt(0)
+        while self.details_grid.count():
+            item = self.details_grid.takeAt(0)
             if item.widget():
+                self._forget_theme_style(item.widget())
                 item.widget().deleteLater()
-
-        working_folder = cfg.workingFolder.value
-        entries = []
-        try:
-            with os.scandir(working_folder) as scan:
-                for entry in scan:
-                    if (entry.is_dir(follow_symlinks=False)
-                            and not entry.name.startswith(".")
-                            and entry.name not in {"bin", "src", "readmes"}):
-                        try:
-                            entries.append((entry.stat().st_mtime, entry.name, entry.path))
-                        except OSError:
-                            continue
-        except OSError:
-            logging.exception("Unable to list workspaces: %s", working_folder)
-        entries.sort(reverse=True)
-
-        if not entries:
-            empty = QLabel(self.tr("No workspaces yet. Drop a ROM image to start."))
+        for index, (label, value) in enumerate(rows):
+            row, pair = divmod(index, 2)
+            label_widget = QLabel(label)
             self._set_theme_style(
-                empty, f"color: {dark.on_surface_variant};",
-                f"color: {light.on_surface_variant};", "font-size: 12px; padding: 10px 2px;")
-            self.recent_layout.addWidget(empty)
-            return
-
-        for mtime, name, path in entries[:4]:
-            row = QFrame()
-            row_layout = QHBoxLayout(row)
-            row_layout.setContentsMargins(2, 8, 2, 8)
-            row_layout.setSpacing(10)
-            name_label = QLabel(name)
+                label_widget, f"color: {dark.on_surface_variant};",
+                f"color: {light.on_surface_variant};", "font-size: 13px;")
+            value_widget = QLabel(value)
+            value_widget.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._set_theme_style(
-                name_label, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-                "font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;"
-                " font-size: 12px; font-weight: 600;")
-            parts = self._project_part_count(path)
-            info_label = QLabel(
-                self.tr("{} partitions").format(parts) if parts else self.tr("workspace"))
+                value_widget, f"color: {dark.on_surface};",
+                f"color: {light.on_surface};", "font-size: 13px; font-weight: 600;")
+            value_widget.setWordWrap(True)
+            self.details_grid.addWidget(label_widget, row, pair * 2)
+            self.details_grid.addWidget(value_widget, row, pair * 2 + 1)
+
+    def _set_device_rows(self, android_info):
+        labels = (
+            ("model", self.tr("Model")),
+            ("manufacturer", self.tr("Manufacturer")),
+            ("codename", self.tr("Codename")),
+            ("board", self.tr("SoC / Board")),
+            ("android", self.tr("Android")),
+            ("api", self.tr("API")),
+            ("security_patch", self.tr("Security patch")),
+            ("build", self.tr("Build")),
+        )
+        self._set_grid_rows(
+            self.device_grid,
+            [(self.tr("Android device"), self.tr("Loading..."))]
+            if android_info is None
+            else [(self.tr("Build.prop"), self.tr("No build.prop found"))]
+            if not android_info
+            else [(label, android_info.get(key, "—")) for key, label in labels],
+        )
+
+    def _set_grid_rows(self, grid, rows):
+        light = material_palette(Theme.LIGHT)
+        dark = material_palette(Theme.DARK)
+        while grid.count():
+            item = grid.takeAt(0)
+            if item.widget():
+                self._forget_theme_style(item.widget())
+                item.widget().deleteLater()
+        for index, (label, value) in enumerate(rows):
+            row, pair = divmod(index, 2)
+            label_widget = QLabel(label)
             self._set_theme_style(
-                info_label, f"color: {dark.on_surface_variant};",
-                f"color: {light.on_surface_variant};", "font-size: 11px;")
-            status_label = QLabel(self.tr("Ready"))
+                label_widget, f"color: {dark.on_surface_variant};",
+                f"color: {light.on_surface_variant};", "font-size: 13px;")
+            value_widget = QLabel(value)
+            value_widget.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._set_theme_style(
-                status_label, f"color: {dark.secondary};", f"color: {light.secondary};",
-                "font-size: 11px; font-weight: 600;")
-            time_label = QLabel(self._relative_time(mtime))
-            self._set_theme_style(
-                time_label, f"color: {dark.on_surface_variant};",
-                f"color: {light.on_surface_variant};", "font-size: 11px;")
-            row_layout.addWidget(name_label, 1)
-            row_layout.addWidget(info_label)
-            row_layout.addWidget(status_label)
-            row_layout.addWidget(time_label)
-            self.recent_layout.addWidget(row)
+                value_widget, f"color: {dark.on_surface};",
+                f"color: {light.on_surface};", "font-size: 13px; font-weight: 600;")
+            value_widget.setWordWrap(True)
+            grid.addWidget(label_widget, row, pair * 2)
+            grid.addWidget(value_widget, row, pair * 2 + 1)
 
-    @staticmethod
-    def _project_part_count(path):
-        parts_path = os.path.join(path, "config", "parts_info")
-        if not os.path.isfile(parts_path):
-            return 0
-        try:
-            with open(parts_path, encoding="utf-8") as parts_file:
-                data = json.load(parts_file)
-            return len(data) if isinstance(data, dict) else 0
-        except (OSError, ValueError):
-            return 0
+    def _forget_theme_style(self, widget):
+        self._theme_styled_widgets = [
+            style for style in self._theme_styled_widgets if style[0] is not widget
+        ]
 
-    def _relative_time(self, timestamp):
-        delta = datetime.datetime.now().timestamp() - timestamp
-        if delta < 90:
-            return self.tr("just now")
-        if delta < 3600:
-            return self.tr("{} min ago").format(int(delta // 60))
-        if delta < 86400:
-            return self.tr("{} h ago").format(int(delta // 3600))
-        if delta < 2 * 86400:
-            return self.tr("yesterday")
-        return datetime.datetime.fromtimestamp(timestamp).strftime("%b %d")
-
-    def _refresh_telemetry(self):
-        cpu = 0
-        try:
-            load = os.getloadavg()[0]
-            cpu = max(0, min(100, int(load / (os.cpu_count() or 1) * 100)))
-        except (OSError, AttributeError):
-            pass
-        self.cpu_value.setText(f"{cpu}%")
-        if "CPU" in self._telemetry_bars:
-            self._telemetry_bars["CPU"].setValue(cpu)
-
-        used = total = 0
-        try:
-            meminfo = {}
-            with open("/proc/meminfo", encoding="utf-8") as mem:
-                for line in mem:
-                    key, _, rest = line.partition(":")
-                    meminfo[key] = int(rest.strip().split()[0]) * 1024
-            total = meminfo.get("MemTotal", 0)
-            available = meminfo.get("MemAvailable", meminfo.get("MemFree", 0))
-            used = total - available
-        except (OSError, ValueError):
-            pass
-        if total:
-            self.mem_value.setText(f"{used / 1024**3:.1f} / {total / 1024**3:.1f} GB")
-            if "MEMORY" in self._telemetry_bars:
-                self._telemetry_bars["MEMORY"].setValue(int(used / total * 100))
-        else:
-            self.mem_value.setText(self.tr("Unavailable"))
-
-        tools = 0
-        try:
-            tools = sum(1 for entry in os.scandir(tool_bin) if entry.is_file())
-        except OSError:
-            pass
-        self.tools_value.setText(self.tr("{} ready").format(tools))
-        if "TOOLS" in self._telemetry_bars:
-            self._telemetry_bars["TOOLS"].setValue(100 if tools else 0)
-
-    # ------------------------------------------------------------ mascot
     def react(self):
         current_time = datetime.datetime.now()
         last_click = getattr(self, "_last_react_time", None)
