@@ -44,7 +44,7 @@ jobs:
           name: MIO-KITCHEN-${{ env.ver }}
           tag: CI_BUILD_${{ github.run_number }}
           bodyFile: body.md
-          artifacts: "*.zip,*.deb"
+          artifacts: "*.zip"
       - name: Share release link
         env:
           RELEASE_TAG: CI_BUILD_${{ github.run_number }}
@@ -104,16 +104,12 @@ jobs:
         run: |
           python -m py_compile src/core/erofs.py src/qtui/material_theme.py src/qtui/widgets.py src/qtui/projects.py
           python -c "from src.core.erofs import build_mkfs_erofs_command; cmd=build_mkfs_erofs_command('/tmp/in','/tmp/out.img',algorithm='lz4hc',level=9); assert '-zlz4hc,9' in cmd; print('ok')"
-      - name: Build Linux package
+      - name: Build Linux executable package
         run: python build.py
-      - name: Build Debian package (.deb)
-        run: python build.py deb
       - uses: actions/upload-artifact@v4
         with:
           name: MIO-KITCHEN-linux-${{ matrix.arch }}
-          path: |
-            MIO-KITCHEN-linux*.zip
-            MIO-KITCHEN-*-linux-*.deb
+          path: MIO-KITCHEN-linux*.zip
           if-no-files-found: error
 
   build-macos:
