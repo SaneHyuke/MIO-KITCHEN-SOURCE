@@ -278,28 +278,25 @@ class MainWindow(FluentWindow):
             if not self.connect_page.stop_mcp_server():
                 return
 
-        def _inner():
-            argv = [sys.executable]
-            if not pathlib.Path(tool_self).samefile(pathlib.Path(argv[0])):
-                # only needed when running within a Python intepreter
-                argv.append(tool_self)
-            argv.extend(sys.argv[1:])
-            p = subprocess.Popen(argv)
-            p.wait()
-            sys.exit(p.returncode)
-
-        er = QApplication.instance()
+        argv = [sys.executable]
         try:
-            for i in er.findChildren(QObject):
-                try:
-                    i.deleteLater()
-                except (ValueError, AttributeError):
-                    logging.exception('Restart')
-            er.deleteLater()
-        except (Exception, BaseException):
-            logging.exception('Restart')
+            needs_script = not pathlib.Path(tool_self).samefile(pathlib.Path(argv[0]))
+        except OSError:
+            needs_script = True
+        if needs_script:
+            # only needed when running within a Python intepreter
+            argv.append(tool_self)
+        argv.extend(sys.argv[1:])
 
-        threading.Thread(target=_inner).start()
+        try:
+            sys.stdout.flush()
+            sys.stderr.flush()
+        except (OSError, ValueError):
+            pass
+        subprocess.Popen(argv)
+        # Exit without tearing down the Qt object tree in this process:
+        # destroying QApplication here crashed inside Qt on Linux.
+        os._exit(0)
 
     def closeEvent(self, event):
         if self.connect_page.is_loaded():
