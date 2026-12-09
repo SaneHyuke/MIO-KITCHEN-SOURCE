@@ -119,7 +119,7 @@ class ReleaseMessageBox(MessageBoxBase):
         app_title_row = QHBoxLayout()
         app_title_row.setAlignment(Qt.AlignmentFlag.AlignCenter)
         app_title_row.setSpacing(8)
-        app_title = TitleLabel("MIO-KITCHEN", self)
+        app_title = TitleLabel("IKARIO KITCHEN", self)
         title_font = QFont(app_title.font())
         title_font.setPointSize(27)
         title_font.setWeight(QFont.Weight.Medium)
@@ -478,7 +478,7 @@ class AboutPage(QFrame):
             self.logo_widget.setFixedSize(96, 96)
             header_layout.addWidget(self.logo_widget, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        self.title = ClickableTitleLabel("MIO-KITCHEN")
+        self.title = ClickableTitleLabel("IKARIO KITCHEN")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.title.boom.connect(self._trigger_boom)
         header_layout.addWidget(self.title)
@@ -495,6 +495,14 @@ class AboutPage(QFrame):
             "color: #52DFB0; font-size: 13px; font-weight: 600;"
         )
         header_layout.addWidget(editor_credit)
+
+        maintainer_credit = BodyLabel(self.tr("Maintainer: Sane Hyuke"))
+        maintainer_credit.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._set_widget_style(
+            maintainer_credit,
+            "color: #A99FFF; font-size: 12px; font-weight: 600;"
+        )
+        header_layout.addWidget(maintainer_credit)
 
         main_layout.addLayout(header_layout)
         main_layout.addSpacing(20)
@@ -602,7 +610,7 @@ class AboutPage(QFrame):
         self.check_update_btn = PushButton(self.tr("Check for updates"))
         self.check_update_btn.clicked.connect(self._check_for_updates)
 
-        copyright_lbl = CaptionLabel(self.tr("© 2026 ColdWindScholar · MIO-KITCHEN-SOURCE · AGPL-3.0"))
+        copyright_lbl = CaptionLabel(self.tr("Maintainer: Sane Hyuke · © 2026 ColdWindScholar · MIO-KITCHEN-SOURCE · AGPL-3.0"))
         copyright_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         footer_layout.addWidget(credit_lbl)

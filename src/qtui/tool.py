@@ -113,11 +113,14 @@ class LazyPage(QWidget):
 class MainWindow(FluentWindow):
     def __init__(self):
         super().__init__()
+        self.setWindowTitle("IKARIO KITCHEN")
+        self.navigationInterface.setExpandWidth(260)
         self._resize_on_wayland = (
             sys.platform.startswith("linux")
             and QGuiApplication.platformName() == "wayland"
         )
-        self.setWindowIcon(QIcon('icon.ico'))
+        brand_icon = os.path.join(prog_path, "ikario-kitchen-splash-preview.png")
+        self.setWindowIcon(QIcon(brand_icon if os.path.exists(brand_icon) else 'icon.ico'))
 
         # Create splash screen with error handling
         try:
@@ -149,6 +152,8 @@ class MainWindow(FluentWindow):
 
         # 初始化导航
         self.initNavigation()
+        self.home_page.openTool.connect(self._open_quick_tool)
+        self.home_page.romDropped.connect(self._open_dropped_files)
         cfg.language.valueChanged.connect(self.load_language)
         panel = self.project_page.build_project_section(self.titleBar)
         self.titleBar.layout().insertWidget(1, panel, alignment=Qt.AlignmentFlag.AlignCenter)
@@ -245,10 +250,17 @@ class MainWindow(FluentWindow):
         y = (screen_height - self.height()) // 2
         self.move(x, y)
 
+    def _open_quick_tool(self, _key: str):
+        self.switchTo(self.project_page)
+
+    def _open_dropped_files(self, paths):
+        self.switchTo(self.project_page)
+        self.project_page.dndfile(paths)
+
     def initNavigation(self):
         # 添加导航项
-        self.addSubInterface(self.home_page, FIF.HOME, self.tr('Home'))
-        self.addSubInterface(self.project_page, FIF.DOCUMENT, self.tr('Project'))
+        self.addSubInterface(self.home_page, FIF.HOME, self.tr('Overview'))
+        self.addSubInterface(self.project_page, FIF.DOCUMENT, self.tr('ROM Workspace'))
         self.addSubInterface(self.plugin_page, FIF.APPLICATION, self.tr('Plugins'))
         self.addSubInterface(self.connect_page, FIF.CONNECT, self.tr('Connect'))
         self.addSubInterface(self.apk_manager, FIF.DEVELOPER_TOOLS, self.tr('ApkManager'))

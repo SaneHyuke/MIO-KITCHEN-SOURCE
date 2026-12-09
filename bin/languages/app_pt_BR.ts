@@ -939,14 +939,14 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/home.py" line="402" />
         <source>Scanning...</source>
-        <translation>Digitalizando...</translation>
+        <translation>Escaneando...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="402" />
         <location filename="../../src/qtui/home.py" line="435" />
         <location filename="../../src/qtui/home.py" line="449" />
         <source>Not scanned</source>
-        <translation>Não verificado</translation>
+        <translation>Não escaneado</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="403" />
@@ -1089,7 +1089,7 @@ ou clique para selecionar um arquivo</translation>
         <source>System Overload! Going to sleep... 💤</source>
         <translation>Sobrecarga do sistema! Vou dormir... 💤</translation>
     </message>
-</context>
+<message><source>ROM WORKSPACE</source><translation>ÁREA DE TRABALHO ROM</translation></message><message><source>Build, inspect and patch your Android images.</source><translation>Crie, inspecione e modifique suas imagens Android.</translation></message><message><source>DEVICE PROFILE</source><translation>PERFIL DO DISPOSITIVO</translation></message><message><source>No device • Android ?</source><translation>Nenhum dispositivo • Android ?</translation></message><message><source>DROP A ROM IMAGE</source><translation>ARRASTE UMA IMAGEM DE ROM</translation></message><message><source>Drag boot.img, super.img or payload.bin here to begin.</source><translation>Arraste boot.img, super.img ou payload.bin aqui para começar.</translation></message><message><source>CHOOSE FILE</source><translation>ESCOLHER ARQUIVO</translation></message><message><source>ACTIVE PIPELINE</source><translation>PIPELINE ATIVO</translation></message><message><source>Ready for your next build</source><translation>Pronto para sua próxima build</translation></message><message><source>Automatic context + fs_config patching enabled</source><translation>Patch automático de context + fs_config ativado</translation></message><message><source>IMPORT</source><translation>IMPORTAR</translation></message><message><source>select image</source><translation>selecionar imagem</translation></message><message><source>INSPECT</source><translation>INSPECIONAR</translation></message><message><source>analyze partitions</source><translation>analisar partições</translation></message><message><source>EXPORT</source><translation>EXPORTAR</translation></message><message><source>build output</source><translation>gerar saída</translation></message><message><source>QUICK ACTIONS</source><translation>AÇÕES RÁPIDAS</translation></message><message><source>UNPACK</source><translation>EXTRAIR</translation></message><message><source>Extract Android images</source><translation>Extrair imagens Android</translation></message><message><source>REPACK</source><translation>REEMPACOTAR</translation></message><message><source>Create production image</source><translation>Criar imagem de produção</translation></message><message><source>PATCH</source><translation>PATCH</translation></message><message><source>Apply safe modifications</source><translation>Aplicar modificações seguras</translation></message><message><source>OPEN TOOL  →</source><translation>ABRIR FERRAMENTA  →</translation></message><message><source>RECENT WORKSPACES</source><translation>ESPAÇOS RECENTES</translation></message><message><source>Free disk:</source><translation>Disco livre:</translation></message><message><source>SYSTEM TELEMETRY</source><translation>TELEMETRIA DO SISTEMA</translation></message><message><source>MEMORY</source><translation>MEMÓRIA</translation></message><message><source>TOOLS</source><translation>FERRAMENTAS</translation></message><message><source>No workspaces yet. Drop a ROM image to start.</source><translation>Nenhum workspace ainda. Arraste uma imagem de ROM para começar.</translation></message><message><source>{} partitions</source><translation>{} partições</translation></message><message><source>workspace</source><translation>workspace</translation></message><message><source>{} ready</source><translation>{} prontas</translation></message><message><source>Ready</source><translation>Pronto</translation></message><message><source>No device</source><translation>Nenhum dispositivo</translation></message><message><source>Select Android images</source><translation>Selecionar imagens Android</translation></message><message><source>Android images (*.img *.bin *.zip *.tar.md5 *.kdz *.dz *.ofp *.pac *.ops *.ozip);;All files (*)</source><translation>Imagens Android (*.img *.bin *.zip *.tar.md5 *.kdz *.dz *.ofp *.pac *.ops *.ozip);;Todos os arquivos (*)</translation></message><message><source>just now</source><translation>agora mesmo</translation></message><message><source>{} min ago</source><translation>há {} min</translation></message><message><source>{} h ago</source><translation>há {} h</translation></message><message><source>yesterday</source><translation>ontem</translation></message></context>
 <context>
     <name>InputDialog</name>
     <message>
@@ -1278,7 +1278,7 @@ ou clique para selecionar um arquivo</translation>
         <source>Settings</source>
         <translation>Configurações</translation>
     </message>
-</context>
+<message><source>Overview</source><translation>Visão geral</translation></message><message><source>ROM Workspace</source><translation>Área de trabalho ROM</translation></message></context>
 <context>
     <name>MergeImageDialog</name>
     <message>

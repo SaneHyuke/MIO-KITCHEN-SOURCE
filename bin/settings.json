@@ -2,12 +2,12 @@
     "Tool": {
         "Version": "V6.1.0",
         "activeCode": "",
-        "AiEngine": false,
+        "AiEngine": true,
         "autoUnpack": false,
         "checkUpdate": false,
         "CpioImpl": "Python",
         "currentProjectName": "__pycache__",
-        "Language": "app_zh_CN.qm",
+        "Language": "app_pt_BR.qm",
         "pluginRepo": "https://raw.githubusercontent.com/ColdWindScholar/MPK_Plugins/main/",
         "ProjectStructure": "Single",
         "selinuxPatch": false,
@@ -25,7 +25,7 @@
             "PingFang SC",
             "DejaVu Sans"
         ],
-        "ThemeColor": "#ff38bdf8",
+        "ThemeColor": "#ff8f83ff",
         "ThemeMode": "Dark"
     }
 }

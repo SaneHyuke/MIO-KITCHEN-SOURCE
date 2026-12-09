@@ -272,6 +272,8 @@ class Builder:
                 'numpy',
                 '-i',
                 'icon.ico',
+                '--add-data',
+                f'ikario-kitchen-splash-preview.png{os.pathsep}.',
                 '--collect-data',
                 'androguard',
                 '--hidden-import',
@@ -287,12 +289,14 @@ class Builder:
                 'numpy',
                 '-i',
                 'icon.ico',
+                '--add-data',
+                f'ikario-kitchen-splash-preview.png{os.pathsep}.',
                 '--collect-data',
                 'androguard',
                 '--hidden-import',
                 'PIL',
                 '--splash',
-                'splash_loongarch.png' if platform.machine() == 'loongarch64' else 'splash.png'
+                'splash_loongarch.png' if platform.machine() == 'loongarch64' else 'ikario-kitchen-splash-preview.png'
             ])
         elif os.name == 'nt':
             # qframelesswindow (used by qfluentwidgets) imports win32api,
@@ -314,7 +318,7 @@ class Builder:
                 'androguard',
                 *pywin32_hidden_imports,
                 '--splash',
-                'splash.png'
+                'ikario-kitchen-splash-preview.png'
             ])
 
     def config_folder(self):
