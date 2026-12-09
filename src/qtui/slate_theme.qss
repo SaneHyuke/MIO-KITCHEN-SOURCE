@@ -12,14 +12,14 @@ QWidget#ApkManagerPage, QFrame#AboutPage, QScrollArea#SettingsPage {
 
 QWidget {
     background-color: transparent;
-    selection-background-color: #38BDF8;
+    selection-background-color: #8F83FF;
     selection-color: #0B1117;
 }
 
 QFrame#WorkspacePanel, QFrame#WorkspaceCard, CardWidget {
-    background-color: #1B1F24;
-    border: 1px solid #2E343D;
-    border-radius: 8px;
+    background-color: #171B27;
+    border: 1px solid #34364D;
+    border-radius: 16px;
 }
 
 QFrame#WorkspacePanelTitle {
@@ -40,7 +40,7 @@ QLabel#MutedLabel {
 }
 
 QLabel#AccentLabel {
-    color: #38BDF8;
+    color: #8F83FF;
     font-weight: 600;
 }
 
@@ -54,7 +54,7 @@ QLineEdit, QPlainTextEdit, QTextEdit, QComboBox, QSpinBox, QDoubleSpinBox {
 
 QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QComboBox:focus,
 QSpinBox:focus, QDoubleSpinBox:focus {
-    border: 1px solid #38BDF8;
+    border: 1px solid #8F83FF;
     background-color: #141A21;
 }
 
@@ -82,13 +82,13 @@ QPushButton:pressed {
 }
 
 QPushButton#PrimaryAction {
-    background-color: #1D6F93;
-    border: 1px solid #38BDF8;
+    background-color: #5147A8;
+    border: 1px solid #8F83FF;
     color: #F4FAFF;
 }
 
 QPushButton#PrimaryAction:hover {
-    background-color: #2383AE;
+    background-color: #665BD0;
 }
 
 QTreeWidget, QTableWidget, QListWidget {
@@ -105,7 +105,7 @@ QTreeWidget::item, QListWidget::item {
 }
 
 QTreeWidget::item:selected, QListWidget::item:selected, QTableWidget::item:selected {
-    background-color: #21384A;
+    background-color: #302A63;
     color: #EAF6FF;
 }
 
@@ -137,7 +137,7 @@ QProgressBar {
 }
 
 QProgressBar::chunk {
-    background-color: #38BDF8;
+    background-color: #8F83FF;
     border-radius: 5px;
 }
 
