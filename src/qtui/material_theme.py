@@ -21,6 +21,7 @@ to fight its widget-level style sheets.
 """
 from __future__ import annotations
 
+import functools
 from dataclasses import dataclass, asdict
 from string import Template
 
@@ -721,6 +722,7 @@ def install_material_theme() -> None:
 
 
 
+@functools.lru_cache(maxsize=1)
 def _load_slate_qss() -> str:
     from pathlib import Path
     qss_path = Path(__file__).with_name("slate_theme.qss")
@@ -742,12 +744,12 @@ def apply_slate_theme(theme: Theme | None = None) -> MaterialPalette:
     if theme is None:
         theme = qconfig.get(qconfig.themeMode)
     if theme == Theme.LIGHT:
-        setTheme(Theme.LIGHT, save=False)
+        setTheme(Theme.LIGHT, save=False, lazy=True)
         palette = material_palette(Theme.LIGHT)
     else:
-        setTheme(Theme.DARK, save=False)
+        setTheme(Theme.DARK, save=False, lazy=True)
         palette = MaterialPalette(
-            primary="#38BDF8", on_primary="#06131A", primary_container="#15384A", on_primary_container="#D8F3FF",
+            primary="#8F83FF", on_primary="#110D2B", primary_container="#302A63", on_primary_container="#E9E5FF",
             secondary="#8EA0B2", on_secondary="#111820", secondary_container="#26313D", on_secondary_container="#D8E4F0",
             tertiary="#52DFB0", on_tertiary="#082018", tertiary_container="#163B30", on_tertiary_container="#CFF8E9",
             error="#F87171", on_error="#2A0A0A", error_container="#4A1D1D", on_error_container="#FFDADA",
@@ -755,10 +757,10 @@ def apply_slate_theme(theme: Theme | None = None) -> MaterialPalette:
             surface_variant="#1B1F24", on_surface_variant="#9AA5B1", surface_container_lowest="#0D1014",
             surface_container_low="#161A1F", surface_container="#1B1F24", surface_container_high="#20252B",
             surface_container_highest="#252A32", outline="#5B6572", outline_variant="#2E343D",
-            inverse_surface="#D7DEE7", inverse_on_surface="#121417", inverse_primary="#1D6F93", scrim="#000000",
+            inverse_surface="#E4E2F5", inverse_on_surface="#12121A", inverse_primary="#5F56B5", scrim="#000000",
         )
 
-    setThemeColor(palette.primary, save=False)
+    setThemeColor(palette.primary, save=False, lazy=True)
     app = QApplication.instance()
     if app is not None:
         font = QFont()
