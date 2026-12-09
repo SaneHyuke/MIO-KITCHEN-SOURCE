@@ -1266,7 +1266,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/tool.py" line="132" />
         <source>ApkManager</source>
-        <translation>Gerenciador de APK</translation>
+        <translation>APKs</translation>
     </message>
     <message>
         <location filename="../../src/qtui/tool.py" line="133" />
@@ -1278,7 +1278,7 @@ ou clique para selecionar um arquivo</translation>
         <source>Settings</source>
         <translation>Configurações</translation>
     </message>
-</context>
+<message><source>Overview</source><translation>Visão geral</translation></message><message><source>ROM Workspace</source><translation>Workspace ROM</translation></message></context>
 <context>
     <name>MergeImageDialog</name>
     <message>
