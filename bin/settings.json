@@ -2,17 +2,18 @@
     "Tool": {
         "Version": "V6.1.0",
         "activeCode": "",
-        "AiEngine": false,
+        "AiEngine": true,
         "autoUnpack": false,
         "checkUpdate": false,
         "CpioImpl": "Python",
-        "currentProjectName": "__pycache__",
-        "Language": "app_zh_CN.qm",
+        "currentProjectName": "",
+        "Language": "app_pt_BR.qm",
+        "mkfsErofsPreset": "",
         "pluginRepo": "https://raw.githubusercontent.com/ColdWindScholar/MPK_Plugins/main/",
         "ProjectStructure": "Single",
         "selinuxPatch": false,
         "updateURL": "https://api.github.com/repos/ColdWindScholar/MIO-KITCHEN-SOURCE/releases/latest",
-        "WorkingFolder": "/home/sanehyuke/MIO-KITCHEN"
+        "WorkingFolder": "/home/sanehyuke/MIO-KITCHEN-SOURCE"
     },
     "QFluentWidgets": {
         "FontFamilies": [
@@ -25,7 +26,7 @@
             "PingFang SC",
             "DejaVu Sans"
         ],
-        "ThemeColor": "#ff38bdf8",
+        "ThemeColor": "#ff52dfb0",
         "ThemeMode": "Dark"
     }
 }

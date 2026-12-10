@@ -84,7 +84,7 @@ class MagiskPatchDialog(MessageBoxBase):
         self.viewLayout.addLayout(grid_layout)
 
         check_layout = QGridLayout()
-        check_layout.setContentsMargins(0, 5, 0, 15)
+        check_layout.setContentsMargins(0, 4, 0, 8)
         check_layout.setSpacing(10)
 
         check_layout.addWidget(self.is64bitCheck, 0, 0)

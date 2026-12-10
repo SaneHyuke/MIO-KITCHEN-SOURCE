@@ -176,18 +176,20 @@ def build_mkfs_erofs_command(
     of GUI code also makes the packing rules easy to reuse and test.
     """
     algorithm = (algorithm or "lz4hc").lower().strip()
-    compress = erofs_compress_argument(algorithm, level)
 
     block_size = int(block_size or DEFAULT_BLOCK_SIZE)
     if block_size not in SUPPORTED_BLOCK_SIZES:
         raise ValueError(f"Unsupported EROFS block size: {block_size}")
 
-    command = [
-        "mkfs.erofs",
-        f"-z{compress}",
+    command = ["mkfs.erofs"]
+    # "none" disables compression: mkfs.erofs rejects "-znone", so the option
+    # is simply omitted and the image is generated uncompressed.
+    if algorithm not in ("", "none", "off", "disable"):
+        command.append(f"-z{erofs_compress_argument(algorithm, level)}")
+    command.extend([
         f"-b{block_size}",
         f"-C{int(cluster_size or DEFAULT_CLUSTER_SIZE)}",
-    ]
+    ])
 
     if timestamp is not None:
         command.extend(["-T", str(timestamp), "--all-time"])

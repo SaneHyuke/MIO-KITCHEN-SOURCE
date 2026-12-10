@@ -54,6 +54,7 @@ from src.qtui.apk_manager import ApkManagerPage
 from src.qtui.connect import ConnectPage
 from src.qtui.home import HomePage
 from src.qtui.material_theme import apply_material_theme
+from src.qtui.mkfs_erofs_view import MkfsErofsView
 from src.qtui.plugins import PluginPage
 from src.qtui.projects import ProjectsPage
 from src.qtui.settings import SettingsPage
@@ -114,8 +115,14 @@ class MainWindow(FluentWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("MIO KITCHEN")
-        self.navigationInterface.setExpandWidth(260)
-        self.navigationInterface.setMinimumExpandWidth(900)
+        # Keep the shell close to the compact reference layout: a slim title
+        # bar and a rail that stays readable when expanded without consuming
+        # half of the workspace.
+        self.titleBar.setFixedHeight(40)
+        self.widgetLayout.setContentsMargins(0, 40, 0, 0)
+        self.setMinimumSize(900, 600)
+        self.navigationInterface.setExpandWidth(176)
+        self.navigationInterface.setMinimumExpandWidth(720)
         self._resize_on_wayland = (
             sys.platform.startswith("linux")
             and QGuiApplication.platformName() == "wayland"
@@ -132,7 +139,7 @@ class MainWindow(FluentWindow):
             self.splashScreen = None
         
         # 设置窗口大小 (show only after the pages are ready)
-        self.resize(1000, 730)
+        self.resize(1180, 760)
 
         # 窗口居中显示
         self.center()
@@ -142,6 +149,7 @@ class MainWindow(FluentWindow):
         # 创建页面 (heavy pages are built lazily on first use)
         self.home_page = HomePage()
         self.project_page = ProjectsPage()
+        self.mkfs_erofs_page = LazyPage("MkfsErofsView", MkfsErofsView)
         self.plugin_page = LazyPage("PluginPage", PluginPage)
         self.connect_page = LazyPage(
             "ConnectPage", lambda: ConnectPage(projectPage=self.project_page))
@@ -158,7 +166,6 @@ class MainWindow(FluentWindow):
         panel = self.project_page.build_project_section(self.titleBar)
         self.titleBar.layout().insertWidget(1, panel, alignment=Qt.AlignmentFlag.AlignCenter)
         self.project_page.refresh_projects()
-        self.navigationInterface.expand(useAni=False)
 
         # Start the connect server shortly after the window is visible so the
         # startup path stays fast.
@@ -262,6 +269,7 @@ class MainWindow(FluentWindow):
         # 添加导航项
         self.addSubInterface(self.home_page, FIF.HOME, self.tr('Overview'))
         self.addSubInterface(self.project_page, FIF.DOCUMENT, self.tr('ROM Workspace'))
+        self.addSubInterface(self.mkfs_erofs_page, FIF.ZIP_FOLDER, self.tr('MKFS_EROFS'))
         self.addSubInterface(self.plugin_page, FIF.APPLICATION, self.tr('Plugins'))
         self.addSubInterface(self.connect_page, FIF.CONNECT, self.tr('Connect'))
         self.addSubInterface(self.apk_manager, FIF.DEVELOPER_TOOLS, self.tr('ApkManager'))

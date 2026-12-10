@@ -107,10 +107,10 @@ LIGHT = MaterialPalette(
 )
 
 DARK = MaterialPalette(
-    primary="#8F83FF",
-    on_primary="#140F2E",
-    primary_container="#2A2350",
-    on_primary_container="#E4DFFF",
+    primary="#52DFB0",
+    on_primary="#0B1914",
+    primary_container="#123B2E",
+    on_primary_container="#B8F5DE",
     secondary="#2DD4BF",
     on_secondary="#00201C",
     secondary_container="#123B36",
@@ -123,22 +123,22 @@ DARK = MaterialPalette(
     on_error="#2A0A0A",
     error_container="#4A1D1D",
     on_error_container="#FFDADA",
-    background="#0D1016",
-    on_background="#DDE2EA",
-    surface="#0D1016",
-    on_surface="#DDE2EA",
-    surface_variant="#171B27",
-    on_surface_variant="#97A2B2",
-    surface_container_lowest="#090C11",
-    surface_container_low="#12161D",
-    surface_container="#171B27",
-    surface_container_high="#1D2230",
-    surface_container_highest="#242A3A",
-    outline="#5D6676",
-    outline_variant="#34364D",
-    inverse_surface="#DDE2EA",
-    inverse_on_surface="#171B27",
-    inverse_primary="#5B4DD6",
+    background="#121517",
+    on_background="#E6EDF5",
+    surface="#121517",
+    on_surface="#E6EDF5",
+    surface_variant="#181C1F",
+    on_surface_variant="#8A939E",
+    surface_container_lowest="#0D1012",
+    surface_container_low="#181C1F",
+    surface_container="#202529",
+    surface_container_high="#262C30",
+    surface_container_highest="#2C3237",
+    outline="#3A4247",
+    outline_variant="#262C30",
+    inverse_surface="#E6EDF5",
+    inverse_on_surface="#181C1F",
+    inverse_primary="#8FF0CE",
     scrim="#000000",
 )
 
@@ -725,11 +725,15 @@ def install_material_theme() -> None:
 @functools.lru_cache(maxsize=1)
 def _load_slate_qss() -> str:
     from pathlib import Path
-    qss_path = Path(__file__).with_name("slate_theme.qss")
-    try:
-        return qss_path.read_text(encoding="utf-8")
-    except OSError:
-        return ""
+    # Material 3 Expressive compact dark is the unified app theme; the Slate
+    # sheet remains as a fallback for older checkouts.
+    for name in ("expressive_compact_dark.qss", "slate_theme.qss"):
+        qss_path = Path(__file__).with_name(name)
+        try:
+            return qss_path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+    return ""
 
 
 def apply_slate_theme(theme: Theme | None = None) -> MaterialPalette:

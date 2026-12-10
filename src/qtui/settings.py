@@ -25,8 +25,8 @@ class SettingsPage(QScrollArea):
         self.scrollWidget.setObjectName("scrollWidgetSettings")
         self.scrollWidget.setStyleSheet("QWidget{background: transparent}")
         self.scrollLayout = QVBoxLayout(self.scrollWidget)
-        self.scrollLayout.setContentsMargins(40, 40, 40, 40)
-        self.scrollLayout.setSpacing(20)
+        self.scrollLayout.setContentsMargins(10, 8, 10, 8)
+        self.scrollLayout.setSpacing(8)
         self.scrollLayout.setAlignment(Qt.AlignTop)
         
         title = TitleLabel(self.tr("Settings"), self.scrollWidget)

@@ -6,7 +6,7 @@
     <message>
         <location filename="../../src/qtui/about.py" line="214" />
         <source>- Focus on Android ROM modification -</source>
-        <translation>- Foco na modificação Android ROM -</translation>
+        <translation>- Foco na modificação de ROMs Android -</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="234" />
@@ -85,7 +85,7 @@
     <message>
         <location filename="../../src/qtui/plugin_allow_selinux_audit.py" line="67" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_allow_selinux_audit.py" line="68" />
@@ -264,7 +264,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="537" />
         <source>APK scan failed: {}</source>
-        <translation>Falha na verificação APK: {}</translation>
+        <translation>Falha na varredura de APKs: {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="543" />
@@ -325,7 +325,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="703" />
         <source>Restore APKs moved here from this project.</source>
-        <translation>Restaurar APKs movidos para cá fROM neste projeto.</translation>
+        <translation>Restaurar APKs movidos para cá neste projeto.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="713" />
@@ -362,7 +362,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="786" />
         <source>Min. SDK Version: {}</source>
-        <translation>Min. Versão SDK: {}</translation>
+        <translation>Versão mín. do SDK: {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="788" />
@@ -414,7 +414,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="875" />
         <source>Saved {} APK package(s).</source>
-        <translation>Pacote(s) {} APK salvos.</translation>
+        <translation>{} pacote(s) APK salvo(s).</translation>
     </message>
 </context>
 <context>
@@ -422,7 +422,7 @@
     <message>
         <location filename="../../src/qtui/plugins.py" line="1029" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
 </context>
 <context>
@@ -435,7 +435,7 @@
     <message>
         <location filename="../../src/qtui/plugins.py" line="1265" />
         <source>Get File Info</source>
-        <translation>Obtenha informações do arquivo</translation>
+        <translation>Obter informações do arquivo</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1267" />
@@ -450,7 +450,7 @@
     <message>
         <location filename="../../src/qtui/plugins.py" line="1270" />
         <source>Disable avb in fstab</source>
-        <translation>Desative AVB em fstab</translation>
+        <translation>Desativar AVB no fstab</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1271" />
@@ -460,7 +460,7 @@
     <message>
         <location filename="../../src/qtui/plugins.py" line="1272" />
         <source>Trim Raw Image</source>
-        <translation>Cortar imagem bruta</translation>
+        <translation>Aparar imagem raw</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1273" />
@@ -487,7 +487,7 @@
     <message>
         <location filename="../../src/qtui/plugins.py" line="1277" />
         <source>Mtk Port Tool</source>
-        <translation>Ferramenta de porta MTK</translation>
+        <translation>Ferramenta de port MTK</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1288" />
@@ -531,12 +531,12 @@
     <message>
         <location filename="../../src/qtui/connect.py" line="194" />
         <source>Connect ImageStudio</source>
-        <translation>Conecte ImageStudio</translation>
+        <translation>Conectar ao ImageStudio</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="199" />
         <source>Scan via ImageStudio to manage your projects and images on your Android phone.</source>
-        <translation>Digitalize via ImageStudio para gerenciar seus projetos e imagens em seu telefone Android.</translation>
+        <translation>Escaneie com o ImageStudio para gerenciar seus projetos e imagens no seu telefone Android.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="231" />
@@ -546,7 +546,7 @@
     <message>
         <location filename="../../src/qtui/connect.py" line="315" />
         <source>Close websocket connect.</source>
-        <translation>Feche a conexão webSoCket.</translation>
+        <translation>Fechar a conexão WebSocket.</translation>
     </message>
 <message><source>Server: stopped</source><translation>Servidor: parado</translation></message><message><source>Start Server</source><translation>Iniciar servidor</translation></message><message><source>Restart Server</source><translation>Reiniciar servidor</translation></message><message><source>MCP Server: stopped</source><translation>Servidor MCP: parado</translation></message><message><source>Start MCP Server</source><translation>Iniciar servidor MCP</translation></message><message><source>Server: Running</source><translation>Servidor: em execução</translation></message><message><source>Stop Server</source><translation>Parar servidor</translation></message><message><source>MCP Server: running</source><translation>Servidor MCP: em execução</translation></message><message><source>Stop MCP Server</source><translation>Parar servidor MCP</translation></message></context>
 <context>
@@ -574,7 +574,7 @@
     <message>
         <location filename="../../src/qtui/widgets.py" line="193" />
         <source>search...</source>
-        <translation>pesquise...</translation>
+        <translation>pesquisar...</translation>
     </message>
 </context>
 <context>
@@ -597,7 +597,7 @@
     <message>
         <location filename="../../src/qtui/plugin_decrypt_xtc_xml.py" line="38" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_decrypt_xtc_xml.py" line="39" />
@@ -615,7 +615,7 @@
     <message>
         <location filename="../../src/qtui/plugin_dis_avb_in_fstab.py" line="27" />
         <source>Disable AVB in fstab</source>
-        <translation>Desative AVB em fstab</translation>
+        <translation>Desativar AVB no fstab</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_dis_avb_in_fstab.py" line="31" />
@@ -652,7 +652,7 @@ A ferramenta encontrará e editará automaticamente os arquivos fstab.</translat
     <message>
         <location filename="../../src/qtui/plugin_dis_avb_in_fstab.py" line="72" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_dis_avb_in_fstab.py" line="74" />
@@ -665,7 +665,7 @@ A ferramenta encontrará e editará automaticamente os arquivos fstab.</translat
     <message>
         <location filename="../../src/qtui/plugin_dis_encryption_in_fstab.py" line="27" />
         <source>Disable data encryption</source>
-        <translation>Desative a criptografia de dados</translation>
+        <translation>Desativar criptografia de dados</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_dis_encryption_in_fstab.py" line="31" />
@@ -702,7 +702,7 @@ A ferramenta encontrará e editará automaticamente os arquivos fstab.</translat
     <message>
         <location filename="../../src/qtui/plugin_dis_encryption_in_fstab.py" line="72" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_dis_encryption_in_fstab.py" line="74" />
@@ -748,7 +748,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/porttool/ui.py" line="30" />
         <source>Select Port Rom...</source>
-        <translation>Selecione a ROM de port...</translation>
+        <translation>Selecionar ROM de port...</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="31" />
@@ -760,12 +760,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/porttool/ui.py" line="34" />
         <source>Select Boot from device...</source>
-        <translation>Selecione Inicializar dispositivo fROM...</translation>
+        <translation>Selecionar boot do dispositivo...</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="38" />
         <source>Select System from device...</source>
-        <translation>Selecione o dispositivo Sistema fROM...</translation>
+        <translation>Selecionar system do dispositivo...</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="57" />
@@ -775,12 +775,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/porttool/ui.py" line="61" />
         <source>Boot from device:</source>
-        <translation>Inicialize o dispositivo fROM:</translation>
+        <translation>Boot do dispositivo:</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="65" />
         <source>System from device:</source>
-        <translation>Dispositivo do sistema fROM:</translation>
+        <translation>System do dispositivo:</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="70" />
@@ -833,7 +833,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_get_file_info.py" line="119" />
         <source>Time:</source>
-        <translation>Hora:</translation>
+        <translation>Modificado:</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_get_file_info.py" line="128" />
@@ -928,7 +928,7 @@ ou clique para selecionar um arquivo</translation>
         <location filename="../../src/qtui/home.py" line="401" />
         <location filename="../../src/qtui/home.py" line="447" />
         <source>Created time</source>
-        <translation>Hora de criação</translation>
+        <translation>Data de criação</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="402" />
@@ -972,7 +972,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/home.py" line="465" />
         <source>Scan detailed info to find build.prop</source>
-        <translation>Digitalize informações detalhadas para encontrar build.prop</translation>
+        <translation>Escaneie informações detalhadas para encontrar build.prop</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="487" />
@@ -1012,7 +1012,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/home.py" line="494" />
         <source>Build</source>
-        <translation>Construir</translation>
+        <translation>Compilação</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="500" />
@@ -1047,17 +1047,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/home.py" line="545" />
         <source>Master, let's patch some fresh fs_config mappings! w^w</source>
-        <translation>Mestre, vamos corrigir alguns mapeamentos fs_config novos! u^u</translation>
+        <translation>Mestre, vamos aplicar novos mapeamentos de fs_config! w^w</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="546" />
         <source>MIO-KITCHEN is active! Let's build something awesome today! Pin~</source>
-        <translation>MIO-KITCHEN está ativo! Vamos construir algo incrível hoje! Fixar ~</translation>
+        <translation>MIO-KITCHEN está ativo! Vamos construir algo incrível hoje! Pin~</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="547" />
         <source>Your ROM kitchen helper KeMiaoJiang is ready for commands! OwO</source>
-        <translation>Seu ajudante de cozinha ROM KeMiaoJiang está pronto para comandos! AiO</translation>
+        <translation>Seu assistente de cozinha de ROM KeMiaoJiang está pronto para comandos! OwO</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="548" />
@@ -1082,14 +1082,14 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/home.py" line="559" />
         <source>Wahh! Poke limit exceeded! Stop it, it tickles too much~! ヽ(≧Д≦)ノ</source>
-        <translation>Uau! Limite de cutucada excedido! Pare com isso, faz cócegas demais~! ヽ(≧Д≦)ノ</translation>
+        <translation>Eita! Limite de cutucadas excedido! Pare com isso, faz cócegas demais~! ヽ(≧Д≦)ノ</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="555" />
         <source>System Overload! Going to sleep... 💤</source>
         <translation>Sobrecarga do sistema! Vou dormir... 💤</translation>
     </message>
-<message><source>ROM WORKSPACE</source><translation>ÁREA DE TRABALHO ROM</translation></message><message><source>Build, inspect and patch your Android images.</source><translation>Crie, inspecione e modifique suas imagens Android.</translation></message><message><source>DEVICE PROFILE</source><translation>PERFIL DO DISPOSITIVO</translation></message><message><source>No device • Android ?</source><translation>Nenhum dispositivo • Android ?</translation></message><message><source>DROP A ROM IMAGE</source><translation>ARRASTE UMA IMAGEM DE ROM</translation></message><message><source>Drag boot.img, super.img or payload.bin here to begin.</source><translation>Arraste boot.img, super.img ou payload.bin aqui para começar.</translation></message><message><source>CHOOSE FILE</source><translation>ESCOLHER ARQUIVO</translation></message><message><source>ACTIVE PIPELINE</source><translation>PIPELINE ATIVO</translation></message><message><source>Ready for your next build</source><translation>Pronto para sua próxima build</translation></message><message><source>Automatic context + fs_config patching enabled</source><translation>Patch automático de context + fs_config ativado</translation></message><message><source>IMPORT</source><translation>IMPORTAR</translation></message><message><source>select image</source><translation>selecionar imagem</translation></message><message><source>INSPECT</source><translation>INSPECIONAR</translation></message><message><source>analyze partitions</source><translation>analisar partições</translation></message><message><source>EXPORT</source><translation>EXPORTAR</translation></message><message><source>build output</source><translation>gerar saída</translation></message><message><source>QUICK ACTIONS</source><translation>AÇÕES RÁPIDAS</translation></message><message><source>UNPACK</source><translation>EXTRAIR</translation></message><message><source>Extract Android images</source><translation>Extrair imagens Android</translation></message><message><source>REPACK</source><translation>REEMPACOTAR</translation></message><message><source>Create production image</source><translation>Criar imagem de produção</translation></message><message><source>PATCH</source><translation>PATCH</translation></message><message><source>Apply safe modifications</source><translation>Aplicar modificações seguras</translation></message><message><source>OPEN TOOL  →</source><translation>ABRIR FERRAMENTA  →</translation></message><message><source>RECENT WORKSPACES</source><translation>ESPAÇOS RECENTES</translation></message><message><source>Free disk:</source><translation>Disco livre:</translation></message><message><source>SYSTEM TELEMETRY</source><translation>TELEMETRIA DO SISTEMA</translation></message><message><source>MEMORY</source><translation>MEMÓRIA</translation></message><message><source>TOOLS</source><translation>FERRAMENTAS</translation></message><message><source>No workspaces yet. Drop a ROM image to start.</source><translation>Nenhum workspace ainda. Arraste uma imagem de ROM para começar.</translation></message><message><source>{} partitions</source><translation>{} partições</translation></message><message><source>workspace</source><translation>workspace</translation></message><message><source>{} ready</source><translation>{} prontas</translation></message><message><source>Ready</source><translation>Pronto</translation></message><message><source>No device</source><translation>Nenhum dispositivo</translation></message><message><source>Select Android images</source><translation>Selecionar imagens Android</translation></message><message><source>Android images (*.img *.bin *.zip *.tar.md5 *.kdz *.dz *.ofp *.pac *.ops *.ozip);;All files (*)</source><translation>Imagens Android (*.img *.bin *.zip *.tar.md5 *.kdz *.dz *.ofp *.pac *.ops *.ozip);;Todos os arquivos (*)</translation></message><message><source>just now</source><translation>agora mesmo</translation></message><message><source>{} min ago</source><translation>há {} min</translation></message><message><source>{} h ago</source><translation>há {} h</translation></message><message><source>yesterday</source><translation>ontem</translation></message><message><source>CPU</source><translation>CPU</translation></message><message><source>MIO-KITCHEN  •  ALWAYS FREE, USERS FIRST</source><translation>MIO-KITCHEN  •  SEMPRE GRÁTIS, USUÁRIOS PRIMEIRO</translation></message></context>
+<message><source>ROM WORKSPACE</source><translation>ÁREA DE TRABALHO DA ROM</translation></message><message><source>Build, inspect and patch your Android images.</source><translation>Crie, inspecione e modifique suas imagens Android.</translation></message><message><source>DEVICE PROFILE</source><translation>PERFIL DO DISPOSITIVO</translation></message><message><source>No device • Android ?</source><translation>Nenhum dispositivo • Android ?</translation></message><message><source>DROP A ROM IMAGE</source><translation>ARRASTE UMA IMAGEM DE ROM</translation></message><message><source>Drag boot.img, super.img or payload.bin here to begin.</source><translation>Arraste boot.img, super.img ou payload.bin aqui para começar.</translation></message><message><source>CHOOSE FILE</source><translation>ESCOLHER ARQUIVO</translation></message><message><source>ACTIVE PIPELINE</source><translation>PIPELINE ATIVO</translation></message><message><source>Ready for your next build</source><translation>Pronto para sua próxima compilação</translation></message><message><source>Automatic context + fs_config patching enabled</source><translation>Patch automático de contexto + fs_config ativado</translation></message><message><source>IMPORT</source><translation>IMPORTAR</translation></message><message><source>select image</source><translation>selecionar imagem</translation></message><message><source>INSPECT</source><translation>INSPECIONAR</translation></message><message><source>analyze partitions</source><translation>analisar partições</translation></message><message><source>EXPORT</source><translation>EXPORTAR</translation></message><message><source>build output</source><translation>gerar saída</translation></message><message><source>QUICK ACTIONS</source><translation>AÇÕES RÁPIDAS</translation></message><message><source>UNPACK</source><translation>EXTRAIR</translation></message><message><source>Extract Android images</source><translation>Extrair imagens Android</translation></message><message><source>REPACK</source><translation>REEMPACOTAR</translation></message><message><source>Create production image</source><translation>Criar imagem de produção</translation></message><message><source>PATCH</source><translation>PATCH</translation></message><message><source>Apply safe modifications</source><translation>Aplicar modificações seguras</translation></message><message><source>OPEN TOOL  →</source><translation>ABRIR FERRAMENTA  →</translation></message><message><source>RECENT WORKSPACES</source><translation>ESPAÇOS RECENTES</translation></message><message><source>Free disk:</source><translation>Disco livre:</translation></message><message><source>SYSTEM TELEMETRY</source><translation>TELEMETRIA DO SISTEMA</translation></message><message><source>MEMORY</source><translation>MEMÓRIA</translation></message><message><source>TOOLS</source><translation>FERRAMENTAS</translation></message><message><source>No workspaces yet. Drop a ROM image to start.</source><translation>Nenhum espaço de trabalho ainda. Arraste uma imagem de ROM para começar.</translation></message><message><source>{} partitions</source><translation>{} partições</translation></message><message><source>workspace</source><translation>espaço de trabalho</translation></message><message><source>{} ready</source><translation>{} pronto</translation></message><message><source>Ready</source><translation>Pronto</translation></message><message><source>No device</source><translation>Nenhum dispositivo</translation></message><message><source>Select Android images</source><translation>Selecionar imagens Android</translation></message><message><source>Android images (*.img *.bin *.zip *.tar.md5 *.kdz *.dz *.ofp *.pac *.ops *.ozip);;All files (*)</source><translation>Imagens Android (*.img *.bin *.zip *.tar.md5 *.kdz *.dz *.ofp *.pac *.ops *.ozip);;Todos os arquivos (*)</translation></message><message><source>just now</source><translation>agora mesmo</translation></message><message><source>{} min ago</source><translation>há {} min</translation></message><message><source>{} h ago</source><translation>há {} h</translation></message><message><source>yesterday</source><translation>ontem</translation></message><message><source>CPU</source><translation>CPU</translation></message><message><source>MIO-KITCHEN  •  ALWAYS FREE, USERS FIRST</source><translation>MIO-KITCHEN  •  SEMPRE GRÁTIS, USUÁRIOS PRIMEIRO</translation></message></context>
 <context>
     <name>InputDialog</name>
     <message>
@@ -1197,7 +1197,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="24" />
         <source>Select Boot file (.img)...</source>
-        <translation>Selecione o arquivo de inicialização (.img)...</translation>
+        <translation>Selecionar arquivo de boot (.img)...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="25" />
@@ -1208,17 +1208,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="28" />
         <source>Select Magisk APK (.apk)...</source>
-        <translation>Selecione Magisk APK (.APK)...</translation>
+        <translation>Selecionar APK do Magisk (.apk)...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="53" />
         <source>Patch</source>
-        <translation>Patch</translation>
+        <translation>Aplicar patch</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="65" />
         <source>Boot file:</source>
-        <translation>Arquivo de inicialização:</translation>
+        <translation>Arquivo de boot:</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="72" />
@@ -1228,17 +1228,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="79" />
         <source>Arch:</source>
-        <translation>Arco:</translation>
+        <translation>Arquitetura:</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="102" />
         <source>Select Boot Image</source>
-        <translation>Selecione a imagem de inicialização</translation>
+        <translation>Selecionar imagem de boot</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_magisk_patch.py" line="113" />
         <source>Select Magisk APK</source>
-        <translation>Selecione Magisk APK</translation>
+        <translation>Selecionar APK do Magisk</translation>
     </message>
 </context>
 <context>
@@ -1309,7 +1309,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_merge_super.py" line="48" />
         <source>Create Super Image</source>
-        <translation>Crie uma superimagem</translation>
+        <translation>Criar imagem Super</translation>
     </message>
 </context>
 <context>
@@ -1343,7 +1343,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_merge_qcom_partitions.py" line="48" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_merge_qcom_partitions.py" line="86" />
@@ -1362,7 +1362,7 @@ ou clique para selecionar um arquivo</translation>
         <location filename="../../src/qtui/plugins.py" line="319" />
         <location filename="../../src/qtui/plugins.py" line="324" />
         <source>Run Plugin</source>
-        <translation>Execute o plug-in</translation>
+        <translation>Executar plug-in</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="319" />
@@ -1402,7 +1402,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/porttool/ui.py" line="96" />
         <source>MTK LowLevel Machines Port Tool</source>
-        <translation>Ferramenta de porta de máquinas de baixo nível MTK</translation>
+        <translation>Ferramenta de port MTK de baixo nível</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="101" />
@@ -1412,7 +1412,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/porttool/ui.py" line="112" />
         <source>Supported port item</source>
-        <translation>Item de porta compatível</translation>
+        <translation>Item de port compatível</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="131" />
@@ -1432,7 +1432,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/porttool/ui.py" line="147" />
         <source>Target Arch:</source>
-        <translation>Arco alvo:</translation>
+        <translation>Arquitetura alvo:</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="159" />
@@ -1442,7 +1442,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/porttool/ui.py" line="171" />
         <source>Port</source>
-        <translation>Porto</translation>
+        <translation>Portar</translation>
     </message>
     <message>
         <location filename="../../src/porttool/ui.py" line="172" />
@@ -1596,12 +1596,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/widgets.py" line="534" />
         <source>Pack Super</source>
-        <translation>Pacote Super</translation>
+        <translation>Empacotar Super</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="549" />
         <source>Super Type</source>
-        <translation>Supertipo</translation>
+        <translation>Tipo do Super</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="564" />
@@ -1631,7 +1631,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/widgets.py" line="590" />
         <source>Super Size</source>
-        <translation>Supertamanho</translation>
+        <translation>Tamanho do Super</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="595" />
@@ -1646,7 +1646,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/widgets.py" line="600" />
         <source>Recalculate super size</source>
-        <translation>Recalcular super tamanho</translation>
+        <translation>Recalcular tamanho do Super</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="607" />
@@ -1693,7 +1693,7 @@ ou clique para selecionar um arquivo</translation>
         <location filename="../../src/qtui/widgets.py" line="653" />
         <location filename="../../src/qtui/widgets.py" line="654" />
         <source>Enable Sparse</source>
-        <translation>Ativar esparso</translation>
+        <translation>Ativar Sparse</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="656" />
@@ -1725,7 +1725,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/widgets.py" line="761" />
         <source>Running</source>
-        <translation>Correndo</translation>
+        <translation>Executando</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="777" />
@@ -1753,7 +1753,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="131" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="159" />
@@ -1903,7 +1903,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1725" />
         <source>Reinstall</source>
-        <translation>Reinstale</translation>
+        <translation>Reinstalar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1774" />
@@ -1961,7 +1961,7 @@ ou clique para selecionar um arquivo</translation>
         <source>Choose a mpk file</source>
         <translation>Escolha um arquivo MPK</translation>
     </message>
-<message><source>Running plugin</source><translation>Executando plug-in</translation></message><message><source>{} is running...</source><translation>{} está em execução...</translation></message><message><source>Plugin is running...</source><translation>O plug-in está em execução...</translation></message><message><source>Plugin exited with status {}.</source><translation>O plug-in saiu com status {}.</translation></message><message><source>{} finished.</source><translation>{} concluído.</translation></message></context>
+<message><source>Running plugin</source><translation>Executando plug-in</translation></message><message><source>{} is running...</source><translation>{} está em execução...</translation></message><message><source>Plugin is running...</source><translation>O plug-in está em execução...</translation></message><message><source>Plugin exited with status {}.</source><translation>O plug-in terminou com status {}.</translation></message><message><source>{} finished.</source><translation>{} concluído.</translation></message></context>
 <context>
     <name>ProjectsPage</name>
     <message>
@@ -1977,7 +1977,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="948" />
         <source>file not exist</source>
-        <translation>arquivo não existe</translation>
+        <translation>O arquivo não existe</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="884" />
@@ -2169,7 +2169,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="1188" />
         <source>Unpack</source>
-        <translation>Descompacte</translation>
+        <translation>Descompactar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1189" />
@@ -2249,7 +2249,7 @@ ou clique para selecionar um arquivo</translation>
         <location filename="../../src/qtui/projects.py" line="1564" />
         <location filename="../../src/qtui/projects.py" line="1897" />
         <source>project's not exist</source>
-        <translation>projeto não existe</translation>
+        <translation>O projeto não existe</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1546" />
@@ -2260,12 +2260,12 @@ ou clique para selecionar um arquivo</translation>
         <location filename="../../src/qtui/projects.py" line="1556" />
         <location filename="../../src/qtui/projects.py" line="1559" />
         <source>Failed to pack super!</source>
-        <translation>Falha ao embalar super!</translation>
+        <translation>Falha ao empacotar o Super!</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1570" />
         <source>device code's empty</source>
-        <translation>o código do dispositivo está vazio</translation>
+        <translation>O código do dispositivo está vazio</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1587" />
@@ -2280,17 +2280,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="1700" />
         <source>make_ext4fs: file_context not found.</source>
-        <translation>make_ext4fs: contexto_do_arquivo não encontrado.</translation>
+        <translation>make_ext4fs: file_context não encontrado.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1819" />
         <source>Repack Rk resource...</source>
-        <translation>Reembalar recurso Rk...</translation>
+        <translation>Reempacotar recurso Rk...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1821" />
         <source>Repack Rk resource successfully...</source>
-        <translation>Reempacotar recurso Rk com sucesso...</translation>
+        <translation>Recurso Rk reempacotado com sucesso...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1839" />
@@ -2300,22 +2300,22 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="1855" />
         <source>Failed to repack ramdisk.</source>
-        <translation>Falha ao reembalar Ramdisk.</translation>
+        <translation>Falha ao reempacotar o ramdisk.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1860" />
         <source>Successfully packed Ramdisk..</source>
-        <translation>Ramdisk embalado com sucesso.</translation>
+        <translation>Ramdisk empacotado com sucesso..</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1862" />
         <source>Failed to Pack boot...</source>
-        <translation>Falha ao empacotar a inicialização...</translation>
+        <translation>Falha ao empacotar o boot...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="2123" />
         <source>Project's not exist</source>
-        <translation>Projeto não existe</translation>
+        <translation>O projeto não existe</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="2153" />
@@ -2335,17 +2335,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="1088" />
         <source>Pack Zip</source>
-        <translation>Pacote ZIP</translation>
+        <translation>Empacotar ZIP</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1214" />
         <source>Unpack {}</source>
-        <translation>Desembale {}</translation>
+        <translation>Desempacotar {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1217" />
         <source>Pack {}</source>
-        <translation>Pacote {}</translation>
+        <translation>Empacotar {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1224" />
@@ -2370,7 +2370,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="1255" />
         <source>Delete '{}' from disk?</source>
-        <translation>Excluir disco '{}' fROM?</translation>
+        <translation>Excluir '{}' do disco?</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1267" />
@@ -2380,7 +2380,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="1592" />
         <source>Pack Super</source>
-        <translation>Pacote Super</translation>
+        <translation>Empacotar Super</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1616" />
@@ -2391,17 +2391,17 @@ ou clique para selecionar um arquivo</translation>
         <location filename="../../src/qtui/projects.py" line="1663" />
         <location filename="../../src/qtui/projects.py" line="1672" />
         <source>Repacked %s Done</source>
-        <translation>%s reembalado concluído</translation>
+        <translation>%s reempacotado</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1811" />
         <source>Origin boot is lost.Cannot repack boot.img.</source>
-        <translation>A inicialização de origem foi perdida. Não é possível reembalar boot.img.</translation>
+        <translation>O boot de origem foi perdido. Não é possível reempacotar boot.img.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1872" />
         <source>Successfully packed Boot...</source>
-        <translation>Bota embalada com sucesso...</translation>
+        <translation>Boot empacotado com sucesso...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1971" />
@@ -2416,7 +2416,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/projects.py" line="2023" />
         <source>Packed {}</source>
-        <translation>Embalado {}</translation>
+        <translation>Empacotado {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1300" />
@@ -2445,7 +2445,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/widgets.py" line="935" />
         <source>Pack Hybrid Rom?</source>
-        <translation>Pacote Híbrido ROM?</translation>
+        <translation>Empacotar ROM híbrida?</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="946" />
@@ -2473,17 +2473,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1127" />
         <source>Download a ROM from a direct HTTP or HTTPS link to your computer.</source>
-        <translation>Baixe um ROM fROM um link direto HTTP ou HTTPS para o seu computador.</translation>
+        <translation>Baixe uma ROM de um link HTTP ou HTTPS direto para o seu computador.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1133" />
         <source>Download URL</source>
-        <translation>Baixar URL</translation>
+        <translation>URL de download</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1136" />
         <source>Direct HTTP or HTTPS ROM download URL</source>
-        <translation>URL de download direto de HTTP ou HTTPS ROM</translation>
+        <translation>URL direta de download da ROM via HTTP ou HTTPS</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1141" />
@@ -2498,12 +2498,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1146" />
         <source>Save location</source>
-        <translation>Salvar localização</translation>
+        <translation>Local para salvar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1153" />
         <source>Enter a direct download URL and choose a destination.</source>
-        <translation>Insira um URL de download direto e escolha um destino.</translation>
+        <translation>Insira uma URL de download direto e escolha um destino.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1157" />
@@ -2525,17 +2525,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1167" />
         <source>ROM files (*.zip *.img);;All files (*)</source>
-        <translation>Arquivos ROM (*.ZIP *.img);;Todos os arquivos (*)</translation>
+        <translation>Arquivos de ROM (*.zip *.img);;Todos os arquivos (*)</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1177" />
         <source>Enter a valid HTTP or HTTPS URL.</source>
-        <translation>Insira um URL HTTP ou HTTPS válido.</translation>
+        <translation>Insira uma URL HTTP ou HTTPS válida.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1180" />
         <source>Choose where to save the ROM.</source>
-        <translation>Escolha onde salvar o ROM.</translation>
+        <translation>Escolha onde salvar a ROM.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1195" />
@@ -2579,12 +2579,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/settings.py" line="36" />
         <source>Tool Settings</source>
-        <translation>Configurações de ferramentas</translation>
+        <translation>Configurações da ferramenta</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="39" />
         <source>Patch Settings</source>
-        <translation>Configurações de patches</translation>
+        <translation>Configurações de patch</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="42" />
@@ -2604,7 +2604,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/settings.py" line="51" />
         <source>Light</source>
-        <translation>Luz</translation>
+        <translation>Claro</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="51" />
@@ -2614,7 +2614,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/settings.py" line="51" />
         <source>Follow System Settings</source>
-        <translation>Siga as configurações do sistema</translation>
+        <translation>Seguir as configurações do sistema</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="58" />
@@ -2649,12 +2649,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/settings.py" line="83" />
         <source>Cpio Implement</source>
-        <translation>Implemento Cpio</translation>
+        <translation>Implementação do Cpio</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="84" />
         <source>Native's binary, another's built-in func.</source>
-        <translation>Binário do nativo, função integrada de outro.</translation>
+        <translation>Binário nativo ou função interna alternativa.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="89" />
@@ -2669,7 +2669,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/settings.py" line="100" />
         <source>Ai Engine</source>
-        <translation>Motor AI</translation>
+        <translation>Motor de IA</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="101" />
@@ -2679,12 +2679,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/settings.py" line="109" />
         <source>Context Patch</source>
-        <translation>Patch de Contexto</translation>
+        <translation>Patch de contexto</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="110" />
         <source>Patch selinux context before repacking.</source>
-        <translation>Corrija o contexto SELinux antes de reembalar.</translation>
+        <translation>Aplicar patch de contexto SELinux antes de reempacotar.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="117" />
@@ -2694,13 +2694,13 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/settings.py" line="118" />
         <source>Unpack images directly.</source>
-        <translation>Descompacte as imagens diretamente.</translation>
+        <translation>Descompactar imagens automaticamente.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="125" />
         <location filename="../../src/qtui/settings.py" line="126" />
         <source>Check Update</source>
-        <translation>Verifique a atualização</translation>
+        <translation>Verificar atualização</translation>
     </message>
 <message><source>Material 3 Theme</source><translation>Tema Material 3</translation></message><message><source>Material 3 Expressive · Android 17</source><translation>Material 3 Expressive · Android 17</translation></message></context>
 <context>
@@ -2708,12 +2708,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_trim_raw_image.py" line="26" />
         <source>Trim Raw Image</source>
-        <translation>Cortar imagem bruta</translation>
+        <translation>Aparar imagem raw</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_trim_raw_image.py" line="33" />
         <source>HINT: This removes any end zero padding from file, useful if you plan to flash it using tools like MTKClient when sparse isn't an option for you.</source>
-        <translation>DICA: Isso remove qualquer arquivo fROM de preenchimento de zero final, útil se você planeja atualizá-lo usando ferramentas como MTKClient quando esparso não é uma opção para você.</translation>
+        <translation>DICA: Remove o preenchimento de zeros no final do arquivo. Útil se você pretende gravá-lo com ferramentas como o MTKClient quando o formato sparse não for uma opção.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_trim_raw_image.py" line="46" />
@@ -2728,7 +2728,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugin_trim_raw_image.py" line="63" />
         <source>Run</source>
-        <translation>Corre</translation>
+        <translation>Executar</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_trim_raw_image.py" line="73" />
@@ -2751,17 +2751,17 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="677" />
         <source>Plugin '{}' not found or cannot be uninstalled.</source>
-        <translation>Plugin '{}' não encontrado ou não pode ser desinstalado.</translation>
+        <translation>Plug-in '{}' não encontrado ou não pode ser desinstalado.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="679" />
         <source>Plugin '{}' is virtual and cannot be uninstalled this way.</source>
-        <translation>O plugin '{}' é virtual e não pode ser desinstalado desta forma.</translation>
+        <translation>O plug-in '{}' é virtual e não pode ser desinstalado desta forma.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="681" />
         <source>Are you sure you want to uninstall plugin '{}'?</source>
-        <translation>Tem certeza de que deseja desinstalar o plugin '{}'?</translation>
+        <translation>Tem certeza de que deseja desinstalar o plug-in '{}'?</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="691" />
@@ -2776,12 +2776,12 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="780" />
         <source>Uninstalling：{}</source>
-        <translation>Desinstalando:{}</translation>
+        <translation>Desinstalando: {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="816" />
         <source>Uninstall {} Done！</source>
-        <translation>Desinstalar {} concluído！</translation>
+        <translation>{} desinstalado！</translation>
     </message>
 </context>
 <context>
@@ -2789,7 +2789,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="283" />
         <source>Manager</source>
-        <translation>Gerente</translation>
+        <translation>Gerenciador</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1331" />
@@ -2801,7 +2801,7 @@ ou clique para selecionar um arquivo</translation>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1412" />
         <source>Disabled Avb</source>
-        <translation>Desativado AVB</translation>
+        <translation>AVB desativado</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1437" />
@@ -2820,4 +2820,4 @@ ou clique para selecionar um arquivo</translation>
         <translation>Foram removidos %d bytes zero do final do arquivo (~ %s)</translation>
     </message>
 </context>
-<context><name>MkfsErofsMessageBox</name><message><source>MKFS_EROFS</source><translation>MKFS_EROFS</translation></message><message><source>Pack EROFS</source><translation>Empacotar EROFS</translation></message><message><source>Cancel</source><translation>Cancelar</translation></message><message><source>Uses mkfs.erofs with Android-friendly compression, ownership and timestamp options.</source><translation>Usa o mkfs.erofs com compressão, propriedade e timestamp compatíveis com Android.</translation></message><message><source>Input Folder:</source><translation>Pasta de entrada:</translation></message><message><source>Choose a folder to pack</source><translation>Escolha uma pasta para empacotar</translation></message><message><source>Browse</source><translation>Procurar</translation></message><message><source>Output Image:</source><translation>Imagem de saída:</translation></message><message><source>Output .img path</source><translation>Caminho do .img de saída</translation></message><message><source>Mount point:</source><translation>Ponto de montagem:</translation></message><message><source>Volume label:</source><translation>Rótulo do volume:</translation></message><message><source>Auto</source><translation>Automático</translation></message><message><source>Filesystem UUID:</source><translation>UUID do sistema de arquivos:</translation></message><message><source>Optional (random/clear/UUID)</source><translation>Opcional (random/clear/UUID)</translation></message><message><source>Compression Method:</source><translation>Método de compressão:</translation></message><message><source>Compression Level:</source><translation>Nível de compressão:</translation></message><message><source>Compression Level: default</source><translation>Nível de compressão: padrão</translation></message><message><source>Compression Level: {}</source><translation>Nível de compressão: {}</translation></message><message><source>Block size:</source><translation>Tamanho do bloco:</translation></message><message><source>Legacy kernel compatibility</source><translation>Compatibilidade com kernel antigo</translation></message><message><source>Own all files as root</source><translation>Definir todos os arquivos como root</translation></message><message><source>Compact inodes (advanced)</source><translation>Inodes compactos (avançado)</translation></message><message><source>FS config:</source><translation>Config do FS:</translation></message><message><source>Optional fs_config file</source><translation>Arquivo fs_config opcional</translation></message><message><source>File contexts:</source><translation>Contextos de arquivo:</translation></message><message><source>Optional SELinux file_contexts</source><translation>file_contexts do SELinux opcional</translation></message><message><source>Invalid input</source><translation>Entrada inválida</translation></message><message><source>Select Input Folder</source><translation>Selecionar pasta de entrada</translation></message><message><source>Select Output Image</source><translation>Selecionar imagem de saída</translation></message><message><source>Select fs_config</source><translation>Selecionar fs_config</translation></message><message><source>Select file_contexts</source><translation>Selecionar file_contexts</translation></message><message><source>Input folder is invalid.</source><translation>A pasta de entrada é inválida.</translation></message><message><source>Output image path is required.</source><translation>O caminho da imagem de saída é obrigatório.</translation></message><message><source>The output image cannot be inside the input folder.</source><translation>A imagem de saída não pode ficar dentro da pasta de entrada.</translation></message><message><source>Output folder does not exist.</source><translation>A pasta de saída não existe.</translation></message><message><source>{} file does not exist: {}</source><translation>O arquivo {} não existe: {}</translation></message><message><source>FS config</source><translation>Config do FS</translation></message><message><source>File contexts</source><translation>Contextos de arquivo</translation></message></context><context><name>ReleaseMessageBox</name><message><source>Check update</source><translation>Verificar atualização</translation></message><message><source>Found new version: {0}</source><translation>Nova versão encontrada: {0}</translation></message><message><source>Your version is already the latest!</source><translation>Sua versão já é a mais recente!</translation></message><message><source>No release notes provided.</source><translation>Nenhuma nota de versão fornecida.</translation></message><message><source>Update now</source><translation>Atualizar agora</translation></message><message><source>You are already using the latest version.</source><translation>Você já está usando a versão mais recente.</translation></message><message><source>No download is available for this platform.</source><translation>Não há download disponível para esta plataforma.</translation></message><message><source>The release asset has an invalid filename.</source><translation>O arquivo da versão tem um nome inválido.</translation></message><message><source>Starting download…</source><translation>Iniciando download…</translation></message><message><source>Downloading…</source><translation>Baixando…</translation></message><message><source>Cancel download</source><translation>Cancelar download</translation></message><message><source>Downloading: {0} / {1} bytes</source><translation>Baixando: {0} / {1} bytes</translation></message><message><source>Downloading: {0} bytes</source><translation>Baixando: {0} bytes</translation></message><message><source>Downloaded to: {0}</source><translation>Baixado em: {0}</translation></message><message><source>Downloaded</source><translation>Baixado</translation></message><message><source>Download failed: {0}</source><translation>Falha no download: {0}</translation></message><message><source>Cancelling download…</source><translation>Cancelando download…</translation></message></context></TS>
+<context><name>MkfsErofsMessageBox</name><message><source>MKFS_EROFS</source><translation>MKFS_EROFS</translation></message><message><source>Pack EROFS</source><translation>Empacotar EROFS</translation></message><message><source>Cancel</source><translation>Cancelar</translation></message><message><source>Uses mkfs.erofs with Android-friendly compression, ownership and timestamp options.</source><translation>Usa mkfs.erofs com opções de compressão, propriedade e timestamp compatíveis com Android.</translation></message><message><source>Input Folder:</source><translation>Pasta de entrada:</translation></message><message><source>Choose a folder to pack</source><translation>Escolha uma pasta para empacotar</translation></message><message><source>Browse</source><translation>Procurar</translation></message><message><source>Output Image:</source><translation>Imagem de saída:</translation></message><message><source>Output .img path</source><translation>Caminho do .img de saída</translation></message><message><source>Mount point:</source><translation>Ponto de montagem:</translation></message><message><source>Volume label:</source><translation>Rótulo do volume:</translation></message><message><source>Auto</source><translation>Automático</translation></message><message><source>Filesystem UUID:</source><translation>UUID do sistema de arquivos:</translation></message><message><source>Optional (random/clear/UUID)</source><translation>Opcional (random/clear/UUID)</translation></message><message><source>Compression Method:</source><translation>Método de compressão:</translation></message><message><source>Compression Level:</source><translation>Nível de compressão:</translation></message><message><source>Compression Level: default</source><translation>Nível de compressão: padrão</translation></message><message><source>Compression Level: {}</source><translation>Nível de compressão: {}</translation></message><message><source>Block size:</source><translation>Tamanho do bloco:</translation></message><message><source>Legacy kernel compatibility</source><translation>Compatibilidade com kernel antigo</translation></message><message><source>Own all files as root</source><translation>Definir todos os arquivos como root</translation></message><message><source>Compact inodes (advanced)</source><translation>Inodes compactos (avançado)</translation></message><message><source>FS config:</source><translation>Config do FS:</translation></message><message><source>Optional fs_config file</source><translation>Arquivo fs_config opcional</translation></message><message><source>File contexts:</source><translation>Contextos de arquivo:</translation></message><message><source>Optional SELinux file_contexts</source><translation>file_contexts do SELinux opcional</translation></message><message><source>Invalid input</source><translation>Entrada inválida</translation></message><message><source>Select Input Folder</source><translation>Selecionar pasta de entrada</translation></message><message><source>Select Output Image</source><translation>Selecionar imagem de saída</translation></message><message><source>Select fs_config</source><translation>Selecionar fs_config</translation></message><message><source>Select file_contexts</source><translation>Selecionar file_contexts</translation></message><message><source>Input folder is invalid.</source><translation>A pasta de entrada é inválida.</translation></message><message><source>Output image path is required.</source><translation>O caminho da imagem de saída é obrigatório.</translation></message><message><source>The output image cannot be inside the input folder.</source><translation>A imagem de saída não pode ficar dentro da pasta de entrada.</translation></message><message><source>Output folder does not exist.</source><translation>A pasta de saída não existe.</translation></message><message><source>{} file does not exist: {}</source><translation>O arquivo {} não existe: {}</translation></message><message><source>FS config</source><translation>Config do FS</translation></message><message><source>File contexts</source><translation>Contextos de arquivo</translation></message></context><context><name>ReleaseMessageBox</name><message><source>Check update</source><translation>Verificar atualização</translation></message><message><source>Found new version: {0}</source><translation>Nova versão encontrada: {0}</translation></message><message><source>Your version is already the latest!</source><translation>Sua versão já é a mais recente!</translation></message><message><source>No release notes provided.</source><translation>Nenhuma nota de versão fornecida.</translation></message><message><source>Update now</source><translation>Atualizar agora</translation></message><message><source>You are already using the latest version.</source><translation>Você já está usando a versão mais recente.</translation></message><message><source>No download is available for this platform.</source><translation>Não há download disponível para esta plataforma.</translation></message><message><source>The release asset has an invalid filename.</source><translation>O arquivo da versão tem um nome inválido.</translation></message><message><source>Starting download…</source><translation>Iniciando download…</translation></message><message><source>Downloading…</source><translation>Baixando…</translation></message><message><source>Cancel download</source><translation>Cancelar download</translation></message><message><source>Downloading: {0} / {1} bytes</source><translation>Baixando: {0} / {1} bytes</translation></message><message><source>Downloading: {0} bytes</source><translation>Baixando: {0} bytes</translation></message><message><source>Downloaded to: {0}</source><translation>Baixado em: {0}</translation></message><message><source>Downloaded</source><translation>Baixado</translation></message><message><source>Download failed: {0}</source><translation>Falha no download: {0}</translation></message><message><source>Cancelling download…</source><translation>Cancelando download…</translation></message></context></TS>

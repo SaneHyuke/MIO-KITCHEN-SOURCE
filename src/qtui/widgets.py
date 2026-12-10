@@ -204,7 +204,7 @@ class ConvertImageMessageBox(MessageBoxBase):
         # 5. 构建布局结构
         # 顶部的转换格式选择水平布局
         self.combo_layout = QHBoxLayout()
-        self.combo_layout.setSpacing(15)
+        self.combo_layout.setSpacing(10)
         self.combo_layout.addWidget(self.src_combo)
         self.combo_layout.addWidget(self.arrow_label, 0, Qt.AlignmentFlag.AlignCenter)
         self.combo_layout.addWidget(self.dst_combo)
@@ -941,7 +941,7 @@ class PackSuperMessageBox(MessageBoxBase):
 
         options_card, options_layout = self._create_section(self.tr("Options"))
         options_row = QHBoxLayout()
-        options_row.setSpacing(20)
+        options_row.setSpacing(12)
         self.switch_sparse = SwitchButton(options_card)
         self.switch_sparse.setOffText(self.tr("Enable Sparse"))
         self.switch_sparse.setOnText(self.tr("Enable Sparse"))

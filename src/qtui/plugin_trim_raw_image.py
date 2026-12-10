@@ -26,7 +26,7 @@ class TrimRawImageMessageBox(MessageBoxBase):
         self.titleLabel = BodyLabel(self.tr("Trim Raw Image"), self)
         self.titleLabel.setStyleSheet("font-size: 18px; font-weight: bold;")
         self.viewLayout.addWidget(self.titleLabel)
-        self.viewLayout.setSpacing(16)
+        self.viewLayout.setSpacing(10)
 
         # 2. Hint text description panel
         hint_text = self.tr(

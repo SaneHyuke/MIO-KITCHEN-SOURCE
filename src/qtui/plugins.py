@@ -126,8 +126,8 @@ class ParseMessageBox(MessageBoxBase):
         # ─── 主布局结构 (严格垂直排列) ───
         main_widget = QWidget(self)
         self.main_layout = QVBoxLayout(main_widget)
-        self.main_layout.setContentsMargins(16, 16, 16, 16)
-        self.main_layout.setSpacing(12)
+        self.main_layout.setContentsMargins(10, 10, 10, 10)
+        self.main_layout.setSpacing(8)
 
         # 解析并生成动态 UI
         self.load_json_schema(json_file_path)
@@ -167,7 +167,7 @@ class ParseMessageBox(MessageBoxBase):
             v_container = QWidget()
             card_v_layout = QVBoxLayout(v_container)
             card_v_layout.setContentsMargins(0, 0, 0, 0)
-            card_v_layout.setSpacing(14)  # 控制垂直组件之间的间距
+            card_v_layout.setSpacing(8)  # 控制垂直组件之间的间距
 
             # 遍历动态解析 controls 内部的各项组件
             for con in group_data.get('controls', []):
@@ -186,7 +186,7 @@ class ParseMessageBox(MessageBoxBase):
 
         # 3. 底部操作按钮栏 (铺满底部的 OK 按钮)
         button_row = QHBoxLayout()
-        button_row.setContentsMargins(0, 8, 0, 0)
+        button_row.setContentsMargins(0, 4, 0, 0)
 
         self.custom_ok_btn = self.yesButton
         self.custom_ok_btn.setText(self.tr("Run"))
@@ -903,19 +903,19 @@ class InstallMpk(MessageBoxBase):
         self.mpk = mpk_path
 
         # 2. 初始化 Fluent 核心界面样式（无 QSS）
-        self.widget.setMinimumWidth(540)
-        self.widget.setMinimumHeight(420)
+        self.widget.setMinimumWidth(500)
+        self.widget.setMinimumHeight(380)
         self.buttonLayout.deleteLater()  # 废弃默认按钮组，改用下方通栏布局
 
         # 3. 构建左右分栏布局
         self.centerLayout = QHBoxLayout()
-        self.centerLayout.setContentsMargins(10, 15, 10, 15)
-        self.centerLayout.setSpacing(24)
+        self.centerLayout.setContentsMargins(6, 6, 6, 6)
+        self.centerLayout.setSpacing(8)
 
         # 左侧面板 (元数据)
         self.leftPanel = QVBoxLayout()
         self.leftPanel.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
-        self.leftPanel.setSpacing(12)
+        self.leftPanel.setSpacing(8)
 
         self.logo = ImageLabel(self)
         self.logo.setFixedSize(128, 128)  # 契合您原代码的 128x128 尺寸
@@ -942,8 +942,8 @@ class InstallMpk(MessageBoxBase):
 
         # 4. 底部控制布局 (进度条 + 状态标签 + 通栏按钮)
         self.bottomLayout = QVBoxLayout()
-        self.bottomLayout.setContentsMargins(10, 0, 10, 10)
-        self.bottomLayout.setSpacing(12)
+        self.bottomLayout.setContentsMargins(8, 0, 8, 8)
+        self.bottomLayout.setSpacing(8)
 
         self.prog = ProgressBar(self)
         self.prog.setFixedHeight(4)
@@ -1101,12 +1101,12 @@ class AppCardRich(CardWidget):
         self.hBoxLayout = QHBoxLayout(self)
         self.vBoxLayout = QVBoxLayout()
 
-        # Increased height from 73 to 95 to accommodate the description and tags cleanly
-        self.setFixedHeight(95)
-        self.iconWidget.setFixedSize(48, 48)
-        self.openButton.setFixedWidth(120)
-        self.hBoxLayout.setContentsMargins(20, 11, 11, 11)
-        self.hBoxLayout.setSpacing(15)
+        # Compact row height keeps the description and tags readable.
+        self.setFixedHeight(80)
+        self.iconWidget.setFixedSize(40, 40)
+        self.openButton.setFixedWidth(110)
+        self.hBoxLayout.setContentsMargins(12, 8, 8, 8)
+        self.hBoxLayout.setSpacing(10)
         self.hBoxLayout.addWidget(self.iconWidget)
 
         # Assemble text hierarchy column chronologically
@@ -1190,7 +1190,7 @@ class RomDownloadDialog(MessageBoxBase):
         self.title_label = BodyLabel(self.tr("Download ROM"), self)
         self.title_label.setStyleSheet("font-size: 18px; font-weight: bold;")
         self.viewLayout.addWidget(self.title_label)
-        self.viewLayout.setSpacing(14)
+        self.viewLayout.setSpacing(10)
 
         description = BodyLabel(
             self.tr("Download a ROM from a direct HTTP or HTTPS link to your computer."),
@@ -1606,8 +1606,8 @@ class PluginPage(QWidget):
     def initUI(self):
         # 1. Main outer layout
         outer_layout = QVBoxLayout(self)
-        outer_layout.setContentsMargins(40, 40, 40, 40)
-        outer_layout.setSpacing(20)
+        outer_layout.setContentsMargins(10, 10, 10, 10)
+        outer_layout.setSpacing(8)
         events.download_signal.connect(self.set_download_status)
         events.plugin_installed.connect(self.load_installed_plugin)
         events.load_plugin_cards.connect(self.load_plugin_cards)

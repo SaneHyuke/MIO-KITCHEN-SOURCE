@@ -12,7 +12,7 @@ class DecryptXtcXmlMessageBox(MessageBoxBase):
         self.titleLabel = BodyLabel(self.tr("Decrypt Xtc Xml"), self)
         self.titleLabel.setStyleSheet("font-size: 18px; font-weight: bold;")
         self.viewLayout.addWidget(self.titleLabel)
-        self.viewLayout.setSpacing(16)
+        self.viewLayout.setSpacing(10)
 
         # 2. Horizontal layout setup for file path selection
         path_layout = QHBoxLayout()

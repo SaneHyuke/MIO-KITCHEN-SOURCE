@@ -464,18 +464,18 @@ class AboutPage(QFrame):
 
     def initUI(self):
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(48, 48, 48, 48)
-        main_layout.setSpacing(32)
+        main_layout.setContentsMargins(16, 16, 16, 12)
+        main_layout.setSpacing(10)
 
         # ================== HEADER ==================
         header_layout = QVBoxLayout()
-        header_layout.setSpacing(8)
+        header_layout.setSpacing(6)
         header_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         logo_path = os.path.join(prog_path, "bin", "logo-mio-icon.svg")
         if QSvgWidget is not None and os.path.exists(logo_path):
             self.logo_widget = QSvgWidget(logo_path)
-            self.logo_widget.setFixedSize(96, 96)
+            self.logo_widget.setFixedSize(72, 72)
             header_layout.addWidget(self.logo_widget, alignment=Qt.AlignmentFlag.AlignCenter)
 
         self.title = ClickableTitleLabel("MIO-KITCHEN")
@@ -497,20 +497,20 @@ class AboutPage(QFrame):
         header_layout.addWidget(editor_credit)
 
         main_layout.addLayout(header_layout)
-        main_layout.addSpacing(20)
+        main_layout.addSpacing(10)
 
         # ================== CONTENT: LEFT & RIGHT ==================
         content_layout = QHBoxLayout()
-        content_layout.setSpacing(40)
+        content_layout.setSpacing(16)
         content_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         # LEFT SIDE - System Info
         left_card = CardWidget()
-        left_card.setFixedWidth(320)
+        left_card.setFixedWidth(300)
 
         left_layout = QVBoxLayout(left_card)
-        left_layout.setContentsMargins(32, 32, 32, 32)
-        left_layout.setSpacing(20)
+        left_layout.setContentsMargins(16, 14, 16, 14)
+        left_layout.setSpacing(12)
 
         sys_header = CaptionLabel(self.tr("System Info"))
         self._set_widget_style(sys_header, "color: #38B6FF; font-weight: 700; font-size: 14px;")
@@ -524,8 +524,8 @@ class AboutPage(QFrame):
         ]
 
         sys_grid = QGridLayout()
-        sys_grid.setHorizontalSpacing(20)
-        sys_grid.setVerticalSpacing(14)
+        sys_grid.setHorizontalSpacing(12)
+        sys_grid.setVerticalSpacing(8)
         sys_grid.setColumnStretch(0, 1)
         sys_grid.setColumnStretch(1, 1)
 
@@ -544,19 +544,19 @@ class AboutPage(QFrame):
 
         # RIGHT SIDE - Dependencies
         right_card = CardWidget()
-        right_card.setFixedWidth(320)
+        right_card.setFixedWidth(300)
 
         right_layout = QVBoxLayout(right_card)
-        right_layout.setContentsMargins(32, 32, 32, 32)
-        right_layout.setSpacing(20)
+        right_layout.setContentsMargins(16, 14, 16, 14)
+        right_layout.setSpacing(12)
 
         dep_header = CaptionLabel(self.tr("Dependencies"))
         self._set_widget_style(dep_header, "color: #38B6FF; font-weight: 700; font-size: 14px;")
         right_layout.addWidget(dep_header)
 
         dep_grid = QGridLayout()
-        dep_grid.setHorizontalSpacing(20)
-        dep_grid.setVerticalSpacing(12)
+        dep_grid.setHorizontalSpacing(12)
+        dep_grid.setVerticalSpacing(8)
         dep_grid.setColumnStretch(0, 1)
         dep_grid.setColumnStretch(1, 1)
         dependencies_version = JsonEdit(os.path.join(prog_path, "bin", "update.json")).read()
@@ -581,7 +581,7 @@ class AboutPage(QFrame):
 
         # ================== FOOTER ==================
         footer_layout = QVBoxLayout()
-        footer_layout.setSpacing(10)
+        footer_layout.setSpacing(6)
         footer_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         credit_lbl = BodyLabel(self.tr("Chinese-Simplified By ColdWindScholar"))

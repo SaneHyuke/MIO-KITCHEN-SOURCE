@@ -505,12 +505,12 @@ class PartitionDetailsDialog(MessageBoxBase):
         self.viewLayout.addWidget(self.title_label)
         self.viewLayout.addWidget(CaptionLabel(
             self.tr("Image and filesystem metadata for this partition."), self))
-        self.viewLayout.setSpacing(12)
+        self.viewLayout.setSpacing(8)
 
         sections = QWidget(self)
         sections_layout = QHBoxLayout(sections)
         sections_layout.setContentsMargins(0, 0, 0, 0)
-        sections_layout.setSpacing(16)
+        sections_layout.setSpacing(10)
         sections_layout.addWidget(self._create_section(self.tr("Overview"), details), 1)
         if ext4_details:
             sections_layout.addWidget(
@@ -519,8 +519,8 @@ class PartitionDetailsDialog(MessageBoxBase):
 
         self.yesButton.setText(self.tr("Close"))
         self.cancelButton.hide()
-        self.widget.setMinimumWidth(620)
-        self.widget.setMaximumHeight(720)
+        self.widget.setMinimumWidth(560)
+        self.widget.setMaximumHeight(640)
 
     def _create_section(self, title: str, rows: list[tuple[str, str]]) -> QWidget:
         section = QWidget(self)
@@ -607,10 +607,10 @@ class ProjectsPage(QFrame):
         # Left panel: Project / Partition Explorer
         self.explorer_panel = QFrame(self)
         self.explorer_panel.setObjectName("WorkspacePanel")
-        self.explorer_panel.setMinimumWidth(260)
+        self.explorer_panel.setMinimumWidth(220)
         explorer_layout = QVBoxLayout(self.explorer_panel)
-        explorer_layout.setContentsMargins(10, 10, 10, 10)
-        explorer_layout.setSpacing(8)
+        explorer_layout.setContentsMargins(8, 8, 8, 8)
+        explorer_layout.setSpacing(6)
 
         explorer_title = QLabel(self.tr("PROJECT EXPLORER"))
         explorer_title.setObjectName("PanelTitle")
@@ -657,23 +657,23 @@ class ProjectsPage(QFrame):
         scroll_area.setWidgetResizable(True)
         scroll_content = QWidget()
         self.scroll_layout = QVBoxLayout(scroll_content)
-        self.scroll_layout.setContentsMargins(24, 24, 24, 24)
-        self.scroll_layout.setSpacing(10)
+        self.scroll_layout.setContentsMargins(10, 10, 10, 10)
+        self.scroll_layout.setSpacing(6)
         scroll_area.setWidget(scroll_content)
 
         # Bottom: integrated log console
         log_panel = QFrame(self)
         log_panel.setObjectName("WorkspacePanel")
         log_layout = QVBoxLayout(log_panel)
-        log_layout.setContentsMargins(10, 8, 10, 10)
-        log_layout.setSpacing(6)
+        log_layout.setContentsMargins(8, 6, 8, 8)
+        log_layout.setSpacing(4)
         log_header = QHBoxLayout()
         log_title = QLabel(self.tr("CONSOLE / LOG"))
         log_title.setObjectName("PanelTitle")
         log_header.addWidget(log_title)
         log_header.addStretch(1)
         self.log_progress = QProgressBar(log_panel)
-        self.log_progress.setFixedWidth(180)
+        self.log_progress.setFixedWidth(150)
         self.log_progress.setRange(0, 100)
         self.log_progress.setValue(0)
         self.log_progress.setFormat(self.tr("Ready"))
@@ -681,7 +681,7 @@ class ProjectsPage(QFrame):
         log_layout.addLayout(log_header)
 
         self.scroll_log_content = LogMessageBoxBase(self)
-        self.scroll_log_content.setMinimumHeight(140)
+        self.scroll_log_content.setMinimumHeight(90)
         log_layout.addWidget(self.scroll_log_content, 1)
 
         self.center_splitter.addWidget(scroll_area)
@@ -694,7 +694,9 @@ class ProjectsPage(QFrame):
         self.workspace_splitter.addWidget(center_panel)
         self.workspace_splitter.setStretchFactor(0, 0)
         self.workspace_splitter.setStretchFactor(1, 1)
-        self.workspace_splitter.setSizes([300, 900])
+        self.workspace_splitter.setSizes([248, 840])
+        self.workspace_splitter.setStretchFactor(0, 0)
+        self.workspace_splitter.setStretchFactor(1, 1)
 
         main_layout.addWidget(self.workspace_splitter)
 
@@ -1310,12 +1312,12 @@ class ProjectsPage(QFrame):
         self.project_container = QWidget(parent)
         layout = QVBoxLayout(self.project_container)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(12)
+        layout.setSpacing(8)
         row1 = QHBoxLayout()
         self.project_combo = ComboBox(self.project_container)
         cfg.currentProjectName.valueChanged.connect(self.project_combo.setText)
         events.set_project_name.connect(self._on_project_changed)
-        self.project_combo.setMinimumWidth(250)
+        self.project_combo.setMinimumWidth(200)
         self.project_combo.setPlaceholderText(self.tr("No Project Available"))
         self.project_combo.addItems(project_manger.get_projects())
         self.project_combo.currentTextChanged.connect(self._on_project_changed)
@@ -1387,7 +1389,7 @@ class ProjectsPage(QFrame):
         container = QWidget(parent_widget)
         layout = QVBoxLayout(container)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(14)
+        layout.setSpacing(8)
 
         frame = QHBoxLayout()
         frame.addWidget(BodyLabel(self.tr("Partition(s)")))
@@ -1410,7 +1412,7 @@ class ProjectsPage(QFrame):
         self.partition_table = TableWidget(container)
         self.partition_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.partition_table.setColumnCount(5)
-        self.partition_table.setMinimumHeight(370)
+        self.partition_table.setMinimumHeight(260)
         self.partition_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.partition_table.customContextMenuRequested.connect(self.show_right_click_menu)
 
@@ -1428,7 +1430,7 @@ class ProjectsPage(QFrame):
         self.filter_input = SearchLineEdit(container)
         self.filter_input.setPlaceholderText(self.tr("Search partitions..."))
         self.filter_input.textChanged.connect(self.filter_tabview)
-        self.filter_input.setFixedWidth(230)
+        self.filter_input.setFixedWidth(190)
 
         self.partition_table.setHorizontalHeaderLabels(
             [self.tr("NAME"), self.tr("SIZE"), self.tr("FS"), self.tr("IMAGE"), self.tr("ATTRIBUTES")])

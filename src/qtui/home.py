@@ -177,6 +177,21 @@ class _SummaryWorker(QThread):
         }
 
 
+class _ClickableCard(QFrame):
+    """Card that behaves like a button (whole surface clickable)."""
+
+    clicked = Signal()
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.clicked.emit()
+        super().mousePressEvent(event)
+
+
 class HomePage(QWidget):
     """ROM workspace dashboard (tech edition layout)."""
 
@@ -211,24 +226,26 @@ class HomePage(QWidget):
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         container = QWidget()
         root = QVBoxLayout(container)
-        root.setContentsMargins(24, 18, 24, 14)
-        root.setSpacing(14)
+        # Compact dashboard density (the controls remain large enough for
+        # touch/mouse use, but the workspace shows more information at once).
+        root.setContentsMargins(12, 10, 12, 8)
+        root.setSpacing(8)
         scroll.setWidget(container)
         outer.addWidget(scroll)
 
         # Header -------------------------------------------------------
         header = QHBoxLayout()
-        header.setSpacing(16)
+        header.setSpacing(12)
         title_box = QVBoxLayout()
         title_box.setSpacing(2)
         title = QLabel(self.tr("ROM WORKSPACE"))
         self._set_theme_style(
             title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 28px; font-weight: 800; letter-spacing: 1px;")
+            "font-size: 19px; font-weight: 800; letter-spacing: 0.5px;")
         subtitle = QLabel(self.tr("Build, inspect and patch your Android images."))
         self._set_theme_style(
             subtitle, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 14px;")
+            f"color: {light.on_surface_variant};", "font-size: 12px;")
         title_box.addWidget(title)
         title_box.addWidget(subtitle)
         header.addLayout(title_box)
@@ -237,8 +254,8 @@ class HomePage(QWidget):
         self.device_chip = QFrame()
         self.device_chip.setObjectName("DeviceChip")
         chip_layout = QVBoxLayout(self.device_chip)
-        chip_layout.setContentsMargins(14, 7, 16, 7)
-        chip_layout.setSpacing(1)
+        chip_layout.setContentsMargins(10, 5, 10, 5)
+        chip_layout.setSpacing(0)
         chip_caption = QLabel(self.tr("DEVICE PROFILE"))
         self._set_theme_style(
             chip_caption, f"color: {dark.primary};", f"color: {light.primary};",
@@ -246,7 +263,7 @@ class HomePage(QWidget):
         self.device_chip_value = QLabel(self.tr("No device • Android ?"))
         self._set_theme_style(
             self.device_chip_value, f"color: {dark.on_surface};",
-            f"color: {light.on_surface};", "font-size: 13px; font-weight: 600;")
+            f"color: {light.on_surface};", "font-size: 12px; font-weight: 600;")
         chip_layout.addWidget(chip_caption)
         chip_layout.addWidget(self.device_chip_value)
         header.addWidget(self.device_chip)
@@ -256,25 +273,25 @@ class HomePage(QWidget):
         hero = QFrame()
         hero.setObjectName("HeroCard")
         hero_layout = QHBoxLayout(hero)
-        hero_layout.setContentsMargins(22, 20, 22, 20)
-        hero_layout.setSpacing(26)
+        hero_layout.setContentsMargins(12, 10, 12, 10)
+        hero_layout.setSpacing(12)
 
         self.drop_zone = QFrame(hero)
         self.drop_zone.setObjectName("DropZone")
-        self.drop_zone.setMinimumWidth(340)
+        self.drop_zone.setMinimumWidth(220)
         drop_layout = QVBoxLayout(self.drop_zone)
-        drop_layout.setContentsMargins(20, 18, 20, 18)
-        drop_layout.setSpacing(8)
+        drop_layout.setContentsMargins(12, 10, 12, 10)
+        drop_layout.setSpacing(6)
         drop_title = QLabel(self.tr("DROP A ROM IMAGE"))
         self._set_theme_style(
             drop_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 18px; font-weight: 800; letter-spacing: 1px;")
+            "font-size: 15px; font-weight: 800; letter-spacing: 1px;")
         drop_desc = QLabel(
             self.tr("Drag boot.img, super.img or payload.bin here to begin."))
         drop_desc.setWordWrap(True)
         self._set_theme_style(
             drop_desc, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 13px;")
+            f"color: {light.on_surface_variant};", "font-size: 12px;")
         choose_btn = QPushButton(self.tr("CHOOSE FILE"), self.drop_zone)
         choose_btn.setObjectName("PrimaryAction")
         choose_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -286,7 +303,7 @@ class HomePage(QWidget):
         hero_layout.addWidget(self.drop_zone, 4)
 
         pipeline = QVBoxLayout()
-        pipeline.setSpacing(5)
+        pipeline.setSpacing(4)
         pipeline_caption = QLabel(self.tr("ACTIVE PIPELINE"))
         self._set_theme_style(
             pipeline_caption, f"color: {dark.primary};", f"color: {light.primary};",
@@ -294,18 +311,18 @@ class HomePage(QWidget):
         pipeline_title = QLabel(self.tr("Ready for your next build"))
         self._set_theme_style(
             pipeline_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 17px; font-weight: 700;")
+            "font-size: 14px; font-weight: 700;")
         pipeline_desc = QLabel(self.tr("Automatic context + fs_config patching enabled"))
         self._set_theme_style(
             pipeline_desc, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 12px;")
+            f"color: {light.on_surface_variant};", "font-size: 11px;")
         pipeline.addWidget(pipeline_caption)
         pipeline.addWidget(pipeline_title)
         pipeline.addWidget(pipeline_desc)
         pipeline.addSpacing(8)
 
         steps = QHBoxLayout()
-        steps.setSpacing(22)
+        steps.setSpacing(10)
         for number, name, desc in (
             (1, self.tr("IMPORT"), self.tr("select image")),
             (2, self.tr("INSPECT"), self.tr("analyze partitions")),
@@ -314,22 +331,22 @@ class HomePage(QWidget):
             step = QHBoxLayout()
             step.setSpacing(8)
             badge = QLabel(str(number))
-            badge.setFixedSize(24, 24)
+            badge.setFixedSize(20, 20)
             badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self._set_theme_style(
                 badge, f"color: {dark.on_primary}; background-color: {dark.primary};",
                 f"color: {light.on_primary}; background-color: {light.primary};",
-                "border-radius: 12px; font-size: 11px; font-weight: 700;")
+                "border-radius: 10px; font-size: 10px; font-weight: 700;")
             texts = QVBoxLayout()
             texts.setSpacing(0)
             name_label = QLabel(name)
             self._set_theme_style(
                 name_label, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-                "font-size: 12px; font-weight: 700;")
+                "font-size: 11px; font-weight: 700;")
             desc_label = QLabel(desc)
             self._set_theme_style(
                 desc_label, f"color: {dark.on_surface_variant};",
-                f"color: {light.on_surface_variant};", "font-size: 11px;")
+                f"color: {light.on_surface_variant};", "font-size: 10px;")
             texts.addWidget(name_label)
             texts.addWidget(desc_label)
             step.addWidget(badge)
@@ -345,11 +362,11 @@ class HomePage(QWidget):
         section = QLabel(self.tr("QUICK ACTIONS"))
         self._set_theme_style(
             section, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 15px; font-weight: 800; letter-spacing: 1px;")
+            "font-size: 13px; font-weight: 800; letter-spacing: 1px;")
         root.addWidget(section)
 
         actions = QHBoxLayout()
-        actions.setSpacing(14)
+        actions.setSpacing(8)
         for key, name, desc, glyph, accent in (
             ("unpack", self.tr("UNPACK"), self.tr("Extract Android images"), "⤓", dark.secondary),
             ("repack", self.tr("REPACK"), self.tr("Create production image"), "⤒", dark.primary),
@@ -360,18 +377,18 @@ class HomePage(QWidget):
 
         # Bottom: recent workspaces + telemetry -------------------------
         bottom = QHBoxLayout()
-        bottom.setSpacing(14)
+        bottom.setSpacing(8)
 
         recent_card = QFrame()
         recent_card.setObjectName("RecentCard")
         recent_layout = QVBoxLayout(recent_card)
-        recent_layout.setContentsMargins(18, 16, 18, 14)
-        recent_layout.setSpacing(8)
+        recent_layout.setContentsMargins(12, 10, 12, 8)
+        recent_layout.setSpacing(6)
         recent_header = QHBoxLayout()
         recent_title = QLabel(self.tr("RECENT WORKSPACES"))
         self._set_theme_style(
             recent_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 15px; font-weight: 800; letter-spacing: 1px;")
+            "font-size: 13px; font-weight: 800; letter-spacing: 1px;")
         recent_header.addWidget(recent_title)
         recent_header.addStretch(1)
         disk_caption = QLabel(self.tr("Free disk:"))
@@ -400,12 +417,12 @@ class HomePage(QWidget):
         telemetry_card = QFrame()
         telemetry_card.setObjectName("TelemetryCard")
         telemetry_layout = QVBoxLayout(telemetry_card)
-        telemetry_layout.setContentsMargins(18, 16, 18, 14)
-        telemetry_layout.setSpacing(10)
+        telemetry_layout.setContentsMargins(12, 10, 12, 8)
+        telemetry_layout.setSpacing(8)
         telemetry_title = QLabel(self.tr("SYSTEM TELEMETRY"))
         self._set_theme_style(
             telemetry_title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 15px; font-weight: 800; letter-spacing: 1px;")
+            "font-size: 13px; font-weight: 800; letter-spacing: 1px;")
         telemetry_layout.addWidget(telemetry_title)
 
         self.cpu_value = self._telemetry_row(telemetry_layout, self.tr("CPU"))
@@ -434,30 +451,31 @@ class HomePage(QWidget):
     def _action_card(self, key, title, desc, glyph, accent):
         light = material_palette(Theme.LIGHT)
         dark = material_palette(Theme.DARK)
-        card = QFrame()
+        card = _ClickableCard()
         card.setObjectName("ActionCard")
+        card.clicked.connect(lambda k=key: self.openTool.emit(k))
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(18, 16, 18, 14)
-        layout.setSpacing(8)
+        layout.setContentsMargins(12, 10, 12, 8)
+        layout.setSpacing(4)
         badge = QLabel(glyph)
-        badge.setFixedSize(38, 38)
+        badge.setFixedSize(32, 32)
         badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._set_theme_style(
             badge, f"color: #0B0716; background-color: {accent};",
             f"color: #FFFFFF; background-color: {accent};",
-            "border-radius: 19px; font-size: 20px; font-weight: 700;")
+            "border-radius: 16px; font-size: 17px; font-weight: 700;")
         title_label = QLabel(title)
         self._set_theme_style(
             title_label, f"color: {dark.on_surface};", f"color: {light.on_surface};",
-            "font-size: 16px; font-weight: 800; letter-spacing: 1px;")
+            "font-size: 13px; font-weight: 800; letter-spacing: 1px;")
         desc_label = QLabel(desc)
         self._set_theme_style(
             desc_label, f"color: {dark.on_surface_variant};",
-            f"color: {light.on_surface_variant};", "font-size: 12px;")
+            f"color: {light.on_surface_variant};", "font-size: 11px;")
         open_label = ClickableLabel(self.tr("OPEN TOOL  →"))
         self._set_theme_style(
             open_label, f"color: {accent};", f"color: {accent};",
-            "font-size: 12px; font-weight: 700;")
+            "font-size: 11px; font-weight: 700;")
         open_label.clicked.connect(lambda k=key: self.openTool.emit(k))
         layout.addWidget(badge)
         layout.addWidget(title_label)
@@ -519,7 +537,7 @@ class HomePage(QWidget):
             #HomePage QFrame#DeviceChip {{
                 background-color: {palette.surface_container_low};
                 border: 1px solid {palette.outline_variant};
-                border-radius: 16px;
+                border-radius: 10px;
             }}
             #HomePage QFrame#ActionCard:hover {{
                 background-color: {palette.surface_container_high};
@@ -527,7 +545,7 @@ class HomePage(QWidget):
             #HomePage QFrame#DropZone {{
                 background-color: {palette.surface_container};
                 border: 1px dashed {palette.outline};
-                border-radius: 14px;
+                border-radius: 9px;
             }}
         """)
         valid_styles = []
@@ -685,8 +703,8 @@ class HomePage(QWidget):
         for mtime, name, path in entries[:4]:
             row = QFrame()
             row_layout = QHBoxLayout(row)
-            row_layout.setContentsMargins(2, 8, 2, 8)
-            row_layout.setSpacing(10)
+            row_layout.setContentsMargins(2, 5, 2, 5)
+            row_layout.setSpacing(8)
             name_label = QLabel(name)
             self._set_theme_style(
                 name_label, f"color: {dark.on_surface};", f"color: {light.on_surface};",

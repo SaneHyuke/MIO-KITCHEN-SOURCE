@@ -37,7 +37,7 @@ class DropWidget(QWidget):
 
         layout = QVBoxLayout(self)
         layout.addWidget(self.label)
-        layout.setContentsMargins(15, 10, 15, 10)
+        layout.setContentsMargins(12, 8, 12, 8)
 
         self.file_selected_callback = None
 

@@ -19,7 +19,7 @@ class FileBytesMessageBox(MessageBoxBase):
 
         self.titleLabel = TitleLabel(self.tr("Byte calculator"), self)
         self.viewLayout.addWidget(self.titleLabel)
-        self.viewLayout.setSpacing(15)
+        self.viewLayout.setSpacing(10)
 
         # 2. Horizontal layout setup for calculation inputs
         calc_layout = QHBoxLayout()

@@ -14,7 +14,7 @@ class Config(QConfig):
     allLanguages = sorted(
         i for i in os.listdir(os.path.join(prog_path, 'bin', 'languages')) if i.endswith(".qm"))
     allLanguagesHum = [
-        f"{QLocale(i[4:-3]).nativeLanguageName()} (Brasil)" if i == "app_pt_BR.qm"
+        "Português (Brasil)" if i == "app_pt_BR.qm"
         else QLocale(i[4:-3]).nativeLanguageName()
         for i in allLanguages
     ]
@@ -35,6 +35,7 @@ class Config(QConfig):
     checkUpdate = ConfigItem("Tool", 'checkUpdate', False, BoolValidator())
     projectStructure = OptionsConfigItem("Tool", "ProjectStructure", "Single", OptionsValidator(['Single', "Split"]))
     cpioImpl = OptionsConfigItem("Tool", "CpioImpl", "Native", OptionsValidator(['Native', "Python"]))
+    mkfsErofsPreset = ConfigItem("Tool", "mkfsErofsPreset", "")
 
 
 cfg = Config()

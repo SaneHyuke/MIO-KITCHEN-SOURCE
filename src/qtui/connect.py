@@ -221,17 +221,18 @@ class ConnectPage(QWidget):
         self.setObjectName("ConnectPage")
         self.projectPage = projectPage
         base_horizontal_layout = QHBoxLayout(self)
-        base_horizontal_layout.setContentsMargins(24, 24, 24, 24)
-        base_horizontal_layout.setSpacing(24)
+        base_horizontal_layout.setContentsMargins(10, 10, 10, 10)
+        base_horizontal_layout.setSpacing(10)
 
         self.left_card = CardWidget(self)
         left_layout = QVBoxLayout(self.left_card)
-        left_layout.setContentsMargins(24, 24, 24, 24)
-        left_layout.setSpacing(16)
+        left_layout.setContentsMargins(10, 10, 10, 10)
+        left_layout.setSpacing(8)
         left_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         # Header Typography Node
         self.title_label = TitleLabel(self.tr("Connect ImageStudio"), self)
+        self.title_label.setStyleSheet("font-size: 16px; font-weight: 700;")
         left_layout.addWidget(self.title_label, alignment=Qt.AlignmentFlag.AlignHCenter)
 
         # Container elements for dynamic visibility toggle
@@ -243,7 +244,7 @@ class ConnectPage(QWidget):
 
         # Vector Icon Layer (Fluent Design standard)
         self.phone_icon_widget = IconWidget(FluentIcon.CONNECT, self)
-        self.phone_icon_widget.setFixedSize(72, 72)
+        self.phone_icon_widget.setFixedSize(56, 56)
         self.phone_icon_widget.hide()  # Hidden initially while waiting for connection
         left_layout.addWidget(self.phone_icon_widget, alignment=Qt.AlignmentFlag.AlignHCenter)
 
@@ -251,7 +252,7 @@ class ConnectPage(QWidget):
         qr_wrapper_layout = QVBoxLayout(self.qr_wrapper)
         qr_wrapper_layout.setContentsMargins(8, 8, 8, 8)
         self.qr_display_container = BodyLabel(self)
-        self.qr_display_container.setFixedSize(QSize(200, 200))
+        self.qr_display_container.setFixedSize(QSize(160, 160))
         self.qr_display_container.setScaledContents(True)
         qr_wrapper_layout.addWidget(self.qr_display_container)
         left_layout.addWidget(self.qr_wrapper, alignment=Qt.AlignmentFlag.AlignCenter)

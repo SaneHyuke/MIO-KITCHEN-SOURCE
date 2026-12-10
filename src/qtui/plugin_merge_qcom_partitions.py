@@ -51,7 +51,7 @@ class MergeQualcommImageMessageBox(MessageBoxBase):
     def __init_layout(self):
         """Builds cohesive horizontal rows inside the core layout view context."""
         self.viewLayout.addWidget(self.titleLabel)
-        self.viewLayout.setSpacing(16)
+        self.viewLayout.setSpacing(10)
 
         # Row 1 Layout Assembly
         row1 = QHBoxLayout()
