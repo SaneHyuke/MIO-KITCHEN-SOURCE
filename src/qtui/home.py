@@ -191,6 +191,25 @@ class _ClickableCard(QFrame):
             self.clicked.emit()
         super().mousePressEvent(event)
 
+    def enterEvent(self, event):
+        # Material 3 state layer: subtle tonal highlight on hover.
+        try:
+            palette = material_palette()
+            self.setStyleSheet(
+                f"background-color: {palette.surface_container_high};")
+        except Exception:
+            pass
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        try:
+            palette = material_palette()
+            self.setStyleSheet(
+                f"background-color: {palette.surface_container_low};")
+        except Exception:
+            pass
+        super().leaveEvent(event)
+
 
 class HomePage(QWidget):
     """ROM workspace dashboard (tech edition layout)."""
