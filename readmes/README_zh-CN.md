@@ -1,5 +1,5 @@
 # MIO-KITCHEN-SOURCE #
-![Banner](https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE/blob/a9bcfdf613ad28e82f7899e3d420d76ecfea174c/splash.png)
+![MIO-KITCHEN](../splash.png)
 #### 一款Python编写的Rom工具
 ***
 > [!CAUTION]

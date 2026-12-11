@@ -2,7 +2,7 @@
 > Kami menulis ulang proyek. Proyek ini saat ini telah berhenti memperbarui!
 > Tapi kami masih akan menerima perbaikan bug dan permintaan menarik
 # MIO-KITCHEN-SOURCE #
-![spanduk](https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE/blob/a9bcfdf613ad28e82f7899e3d420d76ecfea174c/splash.png)
+![MIO-KITCHEN](../splash.png)
 #### Alat rom yang ditulis dalam python
 ##### Alat ROM bebas dan open source terbaik untuk Anda
 > [!CAUTION]

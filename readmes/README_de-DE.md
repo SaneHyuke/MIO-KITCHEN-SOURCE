@@ -1,5 +1,5 @@
 # MIO-KITCHEN-SOURCE #
-![Banner](https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE/blob/a9bcfdf613ad28e82f7899e3d420d76ecfea174c/splash.png)
+![MIO-KITCHEN](../splash.png)
 #### Das in Python geschriebene Rom-Tool
 ***
 ## Dieses Tool verwendet viele Open-Source-Projekte. Tribut an die Entwickler!

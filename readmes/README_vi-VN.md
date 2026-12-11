@@ -2,7 +2,7 @@
 > Chúng tôi đang viết lại dự án. Hiện tại dự án này đã ngừng cập nhật!
 > Tuy nhiên, chúng tôi vẫn chấp nhận sửa lỗi và pull request
 # MIO-KITCHEN-SOURCE #
-![Banner](https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE/blob/a9bcfdf613ad28e82f7899e3d420d76ecfea174c/splash.png)
+![MIO-KITCHEN](../splash.png)
 #### Một công cụ Rom viết bằng Python
 ##### Công cụ Rom miễn phí và mã nguồn mở tốt nhất dành cho bạn
 > [!CAUTION]

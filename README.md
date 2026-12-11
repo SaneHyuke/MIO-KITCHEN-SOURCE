@@ -2,7 +2,7 @@
 > [!CAUTION]
 > # [Your phone is about to stop being yours. ](https://keepandroidopen.org/)
 
-![Banner](https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE/blob/main/splash.png?raw=true)
+![MIO-KITCHEN](splash.png)
 #### A Rom Tool Written in Python
 ##### The Best Free And Open Source Rom Tool For You
 
@@ -14,7 +14,7 @@
 ***
 
 ## Linux-LoongArch64 Supported!
-![Banner](https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE/blob/main/splash_loongarch.png?raw=true)
+![MIO-KITCHEN](splash_loongarch.png)
 > [!IMPORTANT]
 > Currently most of binaries are ported to Loongarch64 except **MagiskBoot** and **delta_generator** so related feature won't work
 
@@ -192,12 +192,12 @@ Brought you by the MIO-KITCHEN-TEAM
 Na raiz do projeto, instale as dependências em um ambiente virtual e inicie o aplicativo:
 
 ```sh
-sudo apt install python3-venv python3-dev build-essential liblzo2-dev
+sudo apt install python3-venv python3-dev build-essential liblzo2-dev libxcb-cursor0 libegl1 libgl1
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ./run-linux.sh
 ```
 
-Em distribuições que exigem os cabeçalhos do LZO, instale também o pacote de desenvolvimento correspondente antes do `pip install` (por exemplo, `liblzo2-dev` no Debian/Ubuntu). O inicializador muda para a pasta do projeto antes de abrir o programa, preservando os caminhos relativos de `bin/`.
+Em distribuições que exigem os cabeçalhos do LZO, instale também o pacote de desenvolvimento correspondente antes do `pip install` (por exemplo, `liblzo2-dev` no Debian/Ubuntu). Sem `libxcb-cursor0` o plugin X11 do Qt não carrega (`Could not load the Qt platform plugin "xcb"`) e a janela nunca abre. O inicializador (`./run-linux.sh`) muda para a pasta do projeto antes de abrir o programa, preservando os caminhos relativos de `bin/`, e cria o `.venv` com as dependências automaticamente na primeira execução.
 
 Em sessões Wayland, o aplicativo usa o plugin nativo `wayland` do Qt por padrão. Para selecionar outro backend manualmente, defina `QT_QPA_PLATFORM` antes de iniciar o programa.
